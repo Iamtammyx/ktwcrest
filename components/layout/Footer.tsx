@@ -112,11 +112,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/30 pt-6 text-xs text-muted sm:flex-row sm:items-center dark:border-white/10">
-          <p>
-            © {site.founded}–{year} {site.name}. Registered in South Africa. All
-            rights reserved.
-          </p>
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/30 pt-6 text-xs text-muted sm:flex-row sm:items-end dark:border-white/10">
+          <div className="space-y-1">
+            <p>
+              © {site.founded}–{year} {site.name}. Registered in South Africa.
+              All rights reserved.
+            </p>
+            <p>
+              CIPC Reg No: {site.cipc} · CSD Reg No: {site.csd}
+            </p>
+          </div>
           <p>{site.tagline}</p>
         </div>
       </div>

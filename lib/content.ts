@@ -9,13 +9,15 @@ export const site = {
   tagline: "Strategy-led technology. Built to perform.",
   intro:
     "KTW Crest designs and delivers CRMs, dashboards, commerce platforms and custom applications that turn complex business needs into working software.",
-  email: "hello@ktwcrest.co.za",
+  email: "info@ktwcrest.com",
   phone: "082 833 6256",
   phoneTel: "+27828336256",
   whatsapp: "27828336256", // wa.me / click-to-chat format (SA, no +)
   address: "Sandridge, Midrand, 1682",
   founded: "2016",
   location: "Johannesburg, South Africa",
+  cipc: "2016/381741/07", // CIPC company registration number
+  csd: "MAAA*********", // Central Supplier Database reg (masked, as displayed)
   nav: [
     { label: "Services", href: "/services" },
     { label: "Work", href: "/work" },
