@@ -104,6 +104,14 @@ export function Icon({ name, className }: IconProps) {
           <path d="m8.5 12 2.3 2.3 4.7-4.6" />
         </svg>
       );
+    case "briefcase":
+      return (
+        <svg {...common}>
+          <rect x="3" y="7.5" width="18" height="12.5" rx="2.2" />
+          <path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5" />
+          <path d="M3 12.5h18M12 12v1.6" />
+        </svg>
+      );
     default:
       return null;
   }

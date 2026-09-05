@@ -63,8 +63,8 @@ export default function CareersPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
         <SectionHeading
           eyebrow="Whatever you want to do"
-          title="Eight disciplines to grow across"
-          subtitle="Go deep in one craft, or broaden into the disciplines next door. We back both mastery and range."
+          title="Nine service lines to grow across"
+          subtitle="Go deep in one craft, or broaden into the service line next door. We back both mastery and range."
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (

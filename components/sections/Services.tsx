@@ -9,7 +9,7 @@ export function Services() {
     <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-6 sm:py-24">
       <SectionHeading
         eyebrow="What we build, in practice"
-        title="Eight practices, one delivery model"
+        title="Nine service lines, one delivery model"
         subtitle="Each engagement is scoped around the outcome you need, not the tools we happen to like."
       />
 

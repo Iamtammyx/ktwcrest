@@ -30,7 +30,7 @@ export const site = {
 } as const;
 
 export const heroStats: { value: string; label: string }[] = [
-  { value: "8", label: "Consulting practices, one delivery model" },
+  { value: "9", label: "Service lines, one delivery model" },
   { value: "5", label: "Named steps from discover to improve" },
   { value: "1", label: "Team, first workshop to post-launch" },
   { value: "2", label: "Working-day reply from a senior consultant" },
@@ -106,6 +106,14 @@ export const services: Service[] = [
     detail:
       "Delivery management, quality assurance, launch and continuous improvement with clear governance.",
     icon: "flag",
+  },
+  {
+    title: "General Administration, ICT Supply & Facility Support",
+    summary:
+      "Comprehensive administrative support and supply for public and corporate entities — clerical services, data entry, ICT equipment, stationery, hygiene consumables and website hosting.",
+    detail:
+      "One accountable partner for the admin, supply and facility functions that keep operations running.",
+    icon: "briefcase",
   },
 ];
 
@@ -219,10 +227,11 @@ export type IconName =
   | "flag"
   | "layers"
   | "shield"
-  | "check";
+  | "check"
+  | "briefcase";
 
 /* ------------------------------------------------------------------ */
-/* Services page — the 8 core disciplines, in depth                    */
+/* Services page — the core service lines, in depth                    */
 /* ------------------------------------------------------------------ */
 
 export type ServiceDiscipline = {
@@ -431,6 +440,31 @@ export const serviceDisciplines: ServiceDiscipline[] = [
     tech: ["Jira / Azure DevOps", "Agile / Scrum / Kanban", "Automated QA Tools", "Risk & RAID Logs"],
     icon: "flag",
   },
+  {
+    slug: "administration-ict-supply",
+    tag: "Business Support & Supply",
+    title: "General Administration, ICT Supply & Facility Support",
+    summary:
+      "Comprehensive administrative support and supply services for public and corporate entities.",
+    approach:
+      "We act as a single accountable partner for the administrative, supply and facility functions that keep operations running — sourcing, staffing and managing them to agreed service levels.",
+    capabilities: [
+      "Clerical & General Administrative Support",
+      "High-Volume Data Entry & Data Capture",
+      "ICT Equipment Supply — Laptops, Desktops & Peripherals",
+      "Corporate Stationery Supply",
+      "Cleaning & Hygiene Consumables",
+      "Website Hosting & Domain Management",
+    ],
+    deliverables: [
+      "Managed Clerical & Data-Capture Support",
+      "Supplied & Configured ICT Hardware",
+      "Scheduled Stationery & Consumables Fulfilment",
+      "Hosted, Monitored Websites with Uptime Reporting",
+    ],
+    tech: ["Public & Corporate Procurement", "ICT Hardware", "Data Capture", "Managed Web Hosting"],
+    icon: "briefcase",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -553,7 +587,7 @@ export const careers = {
   // Honest, culture-oriented figures (no inflated vanity metrics).
   stats: [
     { value: "2016", label: "Building since" },
-    { value: "8", label: "Disciplines to grow across" },
+    { value: "9", label: "Service lines to grow across" },
     { value: "1", label: "Team, strategy through delivery" },
     { value: "100%", label: "Named outputs you can point to" },
   ],
@@ -603,7 +637,7 @@ export const careers = {
       icon: "check" as IconName,
     },
   ],
-  note: "We hire for judgement and range across our eight disciplines. No roles open right now? Send your CV and a note on the work you want to do — a senior consultant reads every application.",
+  note: "We hire for judgement and range across our nine service lines. No roles open right now? Send your CV and a note on the work you want to do — a senior consultant reads every application.",
 };
 
 export type Faq = { q: string; a: string };

@@ -9,7 +9,7 @@ import { serviceDisciplines } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Services & Capabilities — KTW Crest",
   description:
-    "Our 8 core technology disciplines: CRM, BI & dashboards, eCommerce, custom applications, integration & automation, digital strategy, product design, and delivery.",
+    "Our nine core service lines: CRM, BI & dashboards, eCommerce, custom applications, integration & automation, digital strategy, product design, programme delivery, and general administration, ICT supply & facility support.",
 };
 
 export default function ServicesPage() {
@@ -19,8 +19,8 @@ export default function ServicesPage() {
         eyebrow="Services & Capabilities"
         title={
           <>
-            Our 8 core{" "}
-            <span className="text-gradient italic">technology disciplines</span>
+            Our 9 core{" "}
+            <span className="text-gradient italic">service lines</span>
           </>
         }
         subtitle="Each engagement is scoped around the outcome you need — from executive strategy through hands-on delivery."

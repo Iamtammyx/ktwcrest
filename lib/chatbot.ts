@@ -18,7 +18,7 @@ export type KBEntry = {
 export const knowledgeBase: KBEntry[] = [
   {
     id: "services",
-    a: "We deliver eight disciplines: CRM, Dashboards & BI, eCommerce, Custom Applications, Integration & Automation, Digital Strategy, Product Design, and Programme Delivery. Which one is closest to what you need?",
+    a: "We deliver nine service lines: CRM, Dashboards & BI, eCommerce, Custom Applications, Integration & Automation, Digital Strategy, Product Design, Programme Delivery, and General Administration, ICT Supply & Facility Support. Which one is closest to what you need?",
     keywords: ["services", "service", "offer", "capabilities", "provide", "disciplines", "solutions"],
   },
   {
@@ -93,7 +93,7 @@ export const knowledgeBase: KBEntry[] = [
   },
   {
     id: "careers",
-    a: "We hire for judgement and range across our eight disciplines. Send your CV and a note on the work you want to do via the Careers page — a senior consultant reads every application.",
+    a: "We hire for judgement and range across our nine service lines. Send your CV and a note on the work you want to do via the Careers page — a senior consultant reads every application.",
     keywords: ["career", "careers", "job", "jobs", "hiring", "hire", "vacancy", "apply", "cv", "recruit", "employment", "join", "intern", "internship"],
   },
   {
@@ -105,6 +105,11 @@ export const knowledgeBase: KBEntry[] = [
     id: "support",
     a: "Yes — after launch we provide monitoring, adoption review and continuous improvement, with a backlog for the next increment.",
     keywords: ["support", "maintenance", "maintain", "ongoing", "warranty", "post", "fix", "bug", "retainer", "aftercare"],
+  },
+  {
+    id: "admin-supply",
+    a: "Beyond software, we provide general administration, ICT supply and facility support: clerical services, high-volume data entry, ICT equipment (laptops, desktops, peripherals), corporate stationery, cleaning and hygiene consumables, and website hosting — for public and corporate entities.",
+    keywords: ["administration", "admin", "clerical", "supply", "stationery", "hygiene", "cleaning", "consumables", "hardware", "laptop", "laptops", "desktop", "desktops", "peripherals", "equipment", "hosting", "facility", "entry", "capture", "procurement"],
   },
   {
     id: "getstarted",
