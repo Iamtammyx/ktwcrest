@@ -52,22 +52,24 @@ export function ContactSection({
       <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           {showIntro && (
-            <>
+            <div data-reveal>
               <p className="eyebrow">Contact</p>
               <h2 id="contact-heading" className="t-section mt-4 max-w-[16ch]">
                 {contact.heading}
               </h2>
               <p className="lede mt-5 max-w-[46ch]">{contact.body}</p>
-            </>
+            </div>
           )}
 
           <Photo
             name="contact"
+            // Above the fold on the contact page itself.
+            eager={!showIntro}
             sizes="(min-width: 1024px) 38vw, 100vw"
             className={cn("aspect-[3/2] rounded-[3px]", showIntro && "mt-10")}
           />
 
-          <dl className="mt-10 grid border-t border-navy-900 sm:grid-cols-2">
+          <dl data-reveal className="mt-10 grid border-t border-navy-900 sm:grid-cols-2">
             {methods.map((m, i) => (
               <div
                 key={m.label}
@@ -106,7 +108,10 @@ export function ContactSection({
         </div>
 
         {/* On the contact page the form leads on small screens. */}
-        <div className={cn("lg:col-span-7", !showIntro && "order-first lg:order-none")}>
+        <div
+          data-reveal
+          className={cn("lg:col-span-7", !showIntro && "order-first lg:order-none")}
+        >
           <div className="border border-line border-t-navy-900 border-t-2 bg-white px-5 py-8 sm:px-10 sm:py-10 lg:sticky lg:top-28">
             <h3 className="t-sub">Send us an enquiry</h3>
             <p className="mt-2 text-ink-soft">

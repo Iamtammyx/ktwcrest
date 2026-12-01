@@ -30,12 +30,16 @@ export default function ProcessPage() {
 
       <section aria-label="The five steps" className="bg-white py-20 lg:py-28">
         <div className="container-site">
-          <ol className="border-t border-navy-900">
+          {/* A line draws down the steps as you scroll (MotionObserver). */}
+          <ol className="steps-track relative border-t border-navy-900" data-progress>
             {processSteps.map((step) => (
               <li
                 key={step.number}
-                className="grid gap-5 border-b border-line py-10 md:grid-cols-12 md:gap-8 lg:gap-12"
+                data-reveal
+                data-progress
+                className="steps-item relative grid gap-5 border-b border-line py-10 pl-8 md:grid-cols-12 md:gap-8 md:pl-12 lg:gap-12"
               >
+                <span aria-hidden className="steps-node" />
                 <span
                   aria-hidden
                   className="font-display text-[2.5rem] font-medium leading-none tracking-[-0.04em] text-teal-700 md:col-span-2 lg:text-[3rem]"
@@ -71,13 +75,15 @@ export default function ProcessPage() {
       >
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <Photo
-              name="workshop"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="aspect-[4/3] rounded-[3px] lg:sticky lg:top-28 lg:aspect-[4/5]"
-            />
+            <div className="lg:sticky lg:top-28">
+              <Photo
+                name="workshop"
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="aspect-[4/3] rounded-[3px] lg:aspect-[4/5]"
+              />
+            </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7" data-reveal>
             <p className="eyebrow">Working together</p>
             <h2 id="models-heading" className="t-section mt-4 max-w-[20ch]">
               Engagement models that fit the work.

@@ -5,7 +5,7 @@ export function Industries() {
   return (
     <section className="bg-paper py-20 lg:py-28">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5" data-reveal>
           <p className="eyebrow">Industry experience</p>
           <h2 className="t-section mt-4 max-w-[18ch]">{expertise.heading}</h2>
           <p className="lede mt-5">{expertise.body}</p>
@@ -18,6 +18,7 @@ export function Industries() {
           {expertise.sectors.map((sector) => (
             <li
               key={sector}
+              data-reveal
               className="flex items-center gap-4 border-b border-line py-6 sm:odd:pr-8 sm:even:border-l sm:even:pl-8"
             >
               <span aria-hidden className="h-px w-5 bg-bronze" />

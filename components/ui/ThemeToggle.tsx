@@ -19,14 +19,23 @@ function savedTheme(): Theme | null {
   }
 }
 
-function applyTheme(theme: Theme) {
+function applyTheme(theme: Theme, animate = false) {
   const root = document.documentElement;
   if (root.dataset.theme === theme) return;
-  // Suspend transitions so every element changes colour in the same frame.
-  root.classList.add("theme-switching");
-  root.dataset.theme = theme;
-  window.getComputedStyle(root).getPropertyValue("color");
-  requestAnimationFrame(() => root.classList.remove("theme-switching"));
+  const swap = () => {
+    // Suspend CSS transitions so every element changes colour in one frame.
+    root.classList.add("theme-switching");
+    root.dataset.theme = theme;
+    window.getComputedStyle(root).getPropertyValue("color");
+    requestAnimationFrame(() => root.classList.remove("theme-switching"));
+  };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Where supported, cross-fade between the two themes (see globals.css).
+  if (animate && !reduce && "startViewTransition" in document) {
+    document.startViewTransition(swap);
+  } else {
+    swap();
+  }
 }
 
 function subscribe(onChange: () => void) {
@@ -67,7 +76,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   const toggle = () => {
     const next: Theme = currentTheme() === "dark" ? "light" : "dark";
-    applyTheme(next);
+    applyTheme(next, true);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {

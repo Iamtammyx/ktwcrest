@@ -9,14 +9,16 @@ export function Challenges() {
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <p className="eyebrow">Business challenges</p>
-            <h2 className="t-section mt-4 max-w-[16ch]">
-              From complexity to clarity.
-            </h2>
-            <p className="lede mt-5 max-w-[46ch]">
-              These are the problems we are usually called in to solve. If one
-              sounds familiar, you will see how we approach it.
-            </p>
+            <div data-reveal>
+              <p className="eyebrow">Business challenges</p>
+              <h2 className="t-section mt-4 max-w-[16ch]">
+                From complexity to clarity.
+              </h2>
+              <p className="lede mt-5 max-w-[46ch]">
+                These are the problems we are usually called in to solve. If
+                one sounds familiar, you will see how we approach it.
+              </p>
+            </div>
             <Photo
               name="challenges"
               sizes="(min-width: 1024px) 40vw, 100vw"
@@ -29,6 +31,7 @@ export function Challenges() {
           {problems.map((problem, i) => (
             <li
               key={problem.title}
+              data-reveal
               className="grid gap-3 border-b border-line py-9 sm:grid-cols-[3.5rem_1fr]"
             >
               <span className="font-display text-[0.8125rem] font-semibold tracking-[0.08em] text-teal-700">

@@ -29,7 +29,7 @@ export default function WorkPage() {
 
       <section className="bg-white py-16 lg:py-24">
         <div className="container-site">
-          <aside className="max-w-[68ch] border-l-2 border-bronze pl-5">
+          <aside data-reveal className="max-w-[68ch] border-l-2 border-bronze pl-5">
             <p className="font-display text-[0.9375rem] font-semibold text-navy-900">
               About these examples
             </p>
@@ -48,7 +48,7 @@ export default function WorkPage() {
                 aria-labelledby={`example-${i}`}
                 className="grid gap-6 border-t border-navy-900 pt-8 pb-14 lg:grid-cols-12 lg:gap-16"
               >
-                <div className="lg:col-span-4">
+                <div className="lg:col-span-4" data-reveal>
                   <p className="font-display text-[0.8125rem] font-semibold tracking-[0.08em] text-teal-700">
                     Scenario {String(i + 1).padStart(2, "0")}
                   </p>
@@ -57,7 +57,7 @@ export default function WorkPage() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-8">
+                <div className="lg:col-span-8" data-reveal>
                   <h2 id={`example-${i}`} className="t-section max-w-[24ch]">
                     {example.title}
                   </h2>

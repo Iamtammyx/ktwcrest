@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { vars } from "@/components/motion/RevealWords";
 import { site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -68,9 +69,29 @@ export function SiteHeader() {
   // page closes it without an effect.
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const open = openedOn === pathname;
-  const setOpen = (value: boolean) => setOpenedOn(value ? pathname : null);
+  // Plays the closing fade before the menu unmounts.
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef(0);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+
+  const openMenu = () => {
+    window.clearTimeout(closeTimer.current);
+    setClosing(false);
+    setOpenedOn(pathname);
+  };
+  const closeMenu = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpenedOn(null);
+      return;
+    }
+    setClosing(true);
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      setClosing(false);
+      setOpenedOn(null);
+    }, 200);
+  }, []);
 
   // Scroll lock, focus handling and Escape-to-close while the menu is open.
   useEffect(() => {
@@ -79,7 +100,7 @@ export function SiteHeader() {
     document.body.style.overflow = "hidden";
     closeButton.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenedOn(null);
+      if (e.key === "Escape") closeMenu();
     };
     window.addEventListener("keydown", onKey);
     const trigger = menuButton.current;
@@ -88,7 +109,7 @@ export function SiteHeader() {
       window.removeEventListener("keydown", onKey);
       trigger?.focus();
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line-soft bg-white">
@@ -107,19 +128,22 @@ export function SiteHeader() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "relative flex items-center font-display text-[0.9375rem] font-medium transition-colors",
+                "group relative flex items-center font-display text-[0.9375rem] font-medium transition-colors duration-300",
                 isActive(item.href)
                   ? "text-navy-900"
                   : "text-charcoal/75 hover:text-navy-900",
               )}
             >
               {item.label}
-              {isActive(item.href) && (
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-0.5 bg-teal-700"
-                />
-              )}
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute inset-x-0 bottom-0 h-0.5 origin-left bg-teal-700 transition-transform duration-500 ease-[var(--ease-out-expo)]",
+                  isActive(item.href)
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100",
+                )}
+              />
             </Link>
           ))}
         </nav>
@@ -138,7 +162,7 @@ export function SiteHeader() {
             type="button"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
+            onClick={openMenu}
             className="inline-flex h-10 items-center gap-2.5 rounded-[3px] border border-line px-3.5 font-display text-[0.875rem] font-semibold text-navy-900 lg:hidden"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden>
@@ -160,14 +184,15 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-white lg:hidden"
+          data-closing={closing || undefined}
+          className="menu-panel fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-white lg:hidden"
         >
           <div className="container-site flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line-soft">
             <Logo />
             <button
               ref={closeButton}
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={closeMenu}
               className="inline-flex h-10 items-center gap-2 rounded-[3px] border border-line px-3.5 font-display text-[0.875rem] font-semibold text-navy-900"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
@@ -185,8 +210,8 @@ export function SiteHeader() {
           <div className="container-site flex flex-1 flex-col py-8">
             <nav aria-label="Primary">
               <ul className="divide-y divide-line-soft border-y border-line-soft">
-                {headerNav.map((item) => (
-                  <li key={item.href}>
+                {headerNav.map((item, i) => (
+                  <li key={item.href} className="menu-item" style={vars({ "--i": i })}>
                     <Link
                       href={item.href}
                       aria-current={pathname === item.href ? "page" : undefined}
@@ -204,7 +229,11 @@ export function SiteHeader() {
               </ul>
             </nav>
 
-            <nav aria-label="Secondary" className="mt-6">
+            <nav
+              aria-label="Secondary"
+              className="menu-item mt-6"
+              style={vars({ "--i": headerNav.length })}
+            >
               <ul className="flex flex-wrap gap-x-6 gap-y-2 font-display text-base font-medium text-charcoal/80">
                 {site.secondaryNav.map((item) => (
                   <li key={item.href}>
@@ -216,7 +245,10 @@ export function SiteHeader() {
               </ul>
             </nav>
 
-            <div className="mt-auto space-y-5 pt-10">
+            <div
+              className="menu-item mt-auto space-y-5 pt-10"
+              style={vars({ "--i": headerNav.length + 1 })}
+            >
               <Button href="/contact" size="lg" arrow className="w-full">
                 Book a discovery call
               </Button>

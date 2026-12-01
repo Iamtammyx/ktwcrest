@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader, UtilityBar } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ChatWidget } from "@/components/ui/ChatWidget";
+import { MotionObserver } from "@/components/motion/MotionObserver";
 import { site } from "@/lib/content";
 import { photos } from "@/lib/photos";
 import { themeInitScript } from "@/lib/theme";
@@ -125,6 +126,8 @@ export default function RootLayout({
         <SiteFooter />
         {/* FAQ assistant with WhatsApp hand-off. */}
         <ChatWidget />
+        {/* Scroll reveals, parallax and scroll-drawn lines. */}
+        <MotionObserver />
       </body>
     </html>
   );

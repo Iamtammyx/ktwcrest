@@ -39,8 +39,11 @@ components/
   layout/           SiteHeader (utility bar, primary nav, mobile menu), SiteFooter
   home/             Home page sections (hero, service lines, challenges, approach, why us, industries)
   contact/          ContactSection (shared by home and /contact) and ContactForm
-  ui/               Button, ArrowLink, PageHero, SectionIntro, Photo, CtaBand, Logo, ChatWidget
+  motion/           InteractiveTechnologyCanvas, MotionObserver, RevealWords
+  ui/               Button, ArrowLink, PageHero, SectionIntro, Photo, CtaBand, Logo,
+                    LineIcon, ThemeToggle, ChatWidget
 lib/
+  tech-canvas/      Hero canvas engine and its scene definitions (nodes, flows, code)
   content.ts        All site copy and data, typed
   photos.ts         Photo library: imports, alt text, crop focal points, credits
   chatbot.ts        On-page FAQ assistant knowledge base and matcher
@@ -66,6 +69,37 @@ assets/photos/      Optimised photography (see PHOTO_CREDITS.md)
   Use the `dark:` variant only for genuine exceptions.
 - Corners are kept tight (3–6px); dividers and hairlines do the structural work
   rather than cards and shadows.
+
+## Motion
+
+No animation library: CSS, IntersectionObserver and one 2D canvas. Everything
+respects `prefers-reduced-motion`, and nothing depends on JavaScript to be
+visible.
+
+- **Hero technology canvas** (`components/motion/InteractiveTechnologyCanvas`,
+  engine and scenes in `lib/tech-canvas/`). A hairline blueprint of the systems
+  KTW Crest delivers: a request path (apps, API gateway, Node.js services,
+  customer data), a data path (pipeline, warehouse, BI dashboard, forecast
+  model) and a delivery path (build, test, deploy, cloud). Technology names are
+  plain text taken from the services' `tech` lists in `lib/content.ts`; there
+  are no logos. The cursor drives spring-smoothed parallax in three depth
+  layers, reveals labels and code nearby, lights nodes with a short afterglow
+  and highlights whole flows with travelling data packets. Touch devices and
+  idle desktops get a slow "autopilot" tour instead. The hero text is a clear
+  zone (`data-tech-clear`) the blueprint fades out behind. Colours come from the
+  theme tokens, so light and dark mode need no extra work. The loop pauses
+  off-screen and in hidden tabs, runs at 30fps on touch devices, and draws a
+  single static frame under reduced motion. Edit `lib/tech-canvas/scene.ts` to
+  move, add or relabel elements.
+- **Entrances** are CSS keyframes that play on first paint: `.enter` with
+  `--enter` for stagger, and `RevealWords` for headings that rise word by word.
+- **Scroll reveals** (`MotionObserver`, mounted in the layout): add
+  `data-reveal` (`""`, `"fade"`, `"image"` or `"flow"`) to a wrapper. Only
+  elements that start below the fold are hidden; things entering together are
+  staggered. Lazy `Photo`s reveal by default; `parallax` makes a photo band
+  drift. `data-progress` exposes scroll progress as `--progress` (the process
+  page's drawn line).
+- **Theme switch** cross-fades through the View Transitions API where supported.
 
 ## Contact form — important
 

@@ -50,6 +50,7 @@ export default function CreditsPage() {
             {entries.map(([key, photo]) => (
               <li
                 key={key}
+                data-reveal
                 className="grid grid-cols-[5rem_1fr] items-center gap-5 border-b border-line py-5 sm:grid-cols-[7rem_1fr_auto] sm:gap-8"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-paper-deep">

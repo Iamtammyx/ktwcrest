@@ -30,13 +30,14 @@ export default function ServicesPage() {
         <Photo
           name="services"
           sizes="(min-width: 1216px) 1152px, 100vw"
+          parallax
           className="aspect-[16/10] rounded-[3px] sm:aspect-[21/9]"
         />
       </div>
 
       <section aria-labelledby="capabilities-heading" className="bg-white py-20 lg:py-24">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4" data-reveal>
             <p className="eyebrow">At a glance</p>
             <h2 id="capabilities-heading" className="t-section mt-4">
               What we cover
@@ -49,6 +50,7 @@ export default function ServicesPage() {
             {capabilities.map((c) => (
               <div
                 key={c.area}
+                data-reveal
                 className="grid gap-1 border-b border-line py-5 sm:grid-cols-[12rem_1fr] sm:gap-8"
               >
                 <dt className="font-display text-[1.0625rem] font-semibold text-navy-900">
@@ -69,7 +71,10 @@ export default function ServicesPage() {
           className="border-t border-line bg-white py-20 lg:py-24 even:bg-paper"
         >
           <div className="container-site">
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <div
+              data-reveal
+              className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16"
+            >
               <div className="lg:col-span-7">
                 <p className="font-display text-[0.8125rem] font-semibold tracking-[0.08em] text-teal-700">
                   {group.number} / 03
@@ -139,7 +144,7 @@ function ServiceDetail({ service }: { service: ServiceDiscipline }) {
       aria-labelledby={`${service.slug}-title`}
       className="grid gap-8 border-b border-line py-12 lg:grid-cols-12 lg:gap-16"
     >
-      <div className="lg:col-span-4">
+      <div className="lg:col-span-4" data-reveal>
         <p className="font-display text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-teal-700">
           {service.tag}
         </p>
@@ -152,7 +157,7 @@ function ServiceDetail({ service }: { service: ServiceDiscipline }) {
         <p className="mt-4 text-ink-soft">{service.summary}</p>
       </div>
 
-      <div className="lg:col-span-8">
+      <div className="lg:col-span-8" data-reveal>
         <p className="text-[1.125rem] leading-relaxed text-charcoal">
           {service.approach}
         </p>
