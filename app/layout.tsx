@@ -1,47 +1,55 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces, Poppins } from "next/font/google";
+import { Manrope, Poppins, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { Scene } from "@/components/three/Scene";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { SiteHeader, UtilityBar } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ChatWidget } from "@/components/ui/ChatWidget";
 import { site } from "@/lib/content";
+import { photos } from "@/lib/photos";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Headings: Manrope — geometric-humanist, confident without being loud.
+const heading = Manrope({
+  variable: "--font-heading",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Body: Source Sans 3 — highly legible at reading sizes.
+const body = Source_Sans_3({
+  variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
 });
 
-// Display serif for headings — gives the site its premium editorial tone.
-const fraunces = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-// Geometric sans for the logo wordmark (matches the brand mark).
+// Logo wordmark only.
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ktwcrest.com"),
   title: `${site.name} — ${site.tagline}`,
   description: site.intro,
   openGraph: {
     title: `${site.name} — ${site.tagline}`,
     description: site.intro,
     type: "website",
+    siteName: site.name,
+    locale: "en_ZA",
+    images: [
+      {
+        url: photos.team.src.src,
+        width: photos.team.src.width,
+        height: photos.team.src.height,
+        alt: photos.team.alt,
+      },
+    ],
   },
   icons: {
-    // Theme-aware crest: navy shield on light tabs, light shield on dark tabs,
+    // Theme-aware crest: navy mark on light tabs, light mark on dark tabs,
     // with favicon.ico as a universal fallback.
     icon: [
       {
@@ -60,6 +68,27 @@ export const metadata: Metadata = {
   },
 };
 
+// Structured data built only from verified company details.
+const organisationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  url: "https://ktwcrest.com",
+  description: site.intro,
+  email: site.email,
+  telephone: site.phoneTel,
+  foundingDate: site.founded,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Sandridge",
+    addressLocality: "Midrand",
+    postalCode: "1682",
+    addressRegion: "Gauteng",
+    addressCountry: "ZA",
+  },
+  areaServed: ["Africa", "International"],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -67,24 +96,28 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${poppins.variable} h-full antialiased`}
+      lang="en-ZA"
+      className={`${heading.variable} ${body.variable} ${poppins.variable}`}
     >
-      <body className="min-h-full font-sans">
-        <ThemeProvider>
-          {/* Interactive WebGL background (fixed, behind everything). */}
-          <Scene />
-          {/* Fine film grain for a premium, non-flat finish. */}
-          <div className="grain pointer-events-none fixed inset-0 -z-10 opacity-[0.035] mix-blend-overlay dark:opacity-[0.05]" />
-          <div className="relative z-10 flex min-h-screen flex-col">
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          {/* AI FAQ assistant with WhatsApp hand-off. */}
-          <ChatWidget />
-        </ThemeProvider>
+      <body className="flex min-h-screen flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd) }}
+        />
+        <a
+          href="#main"
+          className="sr-only z-[80] rounded-[3px] bg-navy-900 px-4 py-2 font-display text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <UtilityBar />
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        {/* FAQ assistant with WhatsApp hand-off. */}
+        <ChatWidget />
       </body>
     </html>
   );

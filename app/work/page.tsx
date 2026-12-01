@@ -1,96 +1,102 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { Reveal } from "@/components/ui/Reveal";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { caseStudies } from "@/lib/content";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { PageHero } from "@/components/ui/PageHero";
+import { Photo } from "@/components/ui/Photo";
+import { engagementExamples } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Work — KTW Crest",
+  title: "Our Work — How KTW Crest Engagements Unfold",
   description:
-    "Featured client transformations across CRM modernization, executive dashboards, and custom self-service portals.",
+    "Illustrative engagement scenarios across CRM modernisation, executive dashboards and secure self-service applications — how KTW Crest turns operational friction into dependable, working systems.",
 };
 
 export default function WorkPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Case Studies & Work"
-        title={
-          <>
-            Featured client{" "}
-            <span className="text-gradient italic">transformations</span>
-          </>
+      <PageHero
+        eyebrow="Work"
+        title="How our engagements typically unfold."
+        lede="The situations we are most often asked to resolve, how we approach them, and what a good outcome looks like."
+        aside={
+          <Photo
+            name="workflow"
+            eager
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="aspect-[4/3] rounded-[3px]"
+          />
         }
-        subtitle="Representative engagements showing how we turn operational friction into dependable, working systems."
       />
 
-      <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((c, i) => (
-            <Reveal key={c.title} delay={(i % 3) * 0.06}>
-              <GlassCard interactive className="flex h-full flex-col">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-[11px] font-semibold tracking-wide text-gold-500 uppercase dark:text-gold-400">
-                    {c.tag}
-                  </span>
-                  {c.sample && (
-                    <span className="rounded-full border border-white/40 bg-white/40 px-2 py-0.5 text-[10px] font-medium tracking-wide text-muted uppercase dark:border-white/10 dark:bg-white/[0.04]">
-                      Sample
-                    </span>
-                  )}
-                </div>
-                <h2 className="mt-3 text-lg font-semibold tracking-tight text-[color:var(--fg)]">
-                  {c.title}
-                </h2>
+      <section className="bg-white py-16 lg:py-24">
+        <div className="container-site">
+          <aside className="max-w-[68ch] border-l-2 border-bronze pl-5">
+            <p className="font-display text-[0.9375rem] font-semibold text-navy-900">
+              About these examples
+            </p>
+            <p className="mt-1.5 text-[0.9875rem] text-ink-soft">
+              These are illustrative scenarios based on the types of
+              engagement we deliver most often. They are not client case
+              studies and do not describe a named organisation. Named case
+              studies will be published only with client permission.
+            </p>
+          </aside>
 
-                <dl className="mt-4 space-y-3 text-sm">
-                  <Block label="Challenge" body={c.challenge} />
-                  <Block label="Solution" body={c.solution} />
-                </dl>
-
-                <div className="mt-4 rounded-2xl bg-brand-500/10 px-4 py-3 text-sm text-[color:var(--fg)]">
-                  <span className="font-semibold text-brand-500 dark:text-brand-300">
-                    Outcome:{" "}
-                  </span>
-                  {c.outcome}
+          <div className="mt-14 lg:mt-16">
+            {engagementExamples.map((example, i) => (
+              <article
+                key={example.title}
+                aria-labelledby={`example-${i}`}
+                className="grid gap-6 border-t border-navy-900 pt-8 pb-14 lg:grid-cols-12 lg:gap-16"
+              >
+                <div className="lg:col-span-4">
+                  <p className="font-display text-[0.8125rem] font-semibold tracking-[0.08em] text-teal-700">
+                    Scenario {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <p className="mt-1 text-[0.9375rem] text-ink-soft">
+                    {example.sector}
+                  </p>
                 </div>
 
-                <div className="mt-auto flex flex-wrap gap-2 pt-5">
-                  {c.chips.map((chip) => (
-                    <span
-                      key={chip}
-                      className="rounded-full border border-white/40 bg-white/40 px-3 py-1 text-xs text-muted dark:border-white/10 dark:bg-white/[0.04]"
-                    >
-                      {chip}
-                    </span>
-                  ))}
+                <div className="lg:col-span-8">
+                  <h2 id={`example-${i}`} className="t-section max-w-[24ch]">
+                    {example.title}
+                  </h2>
+
+                  <dl className="mt-8 border-t border-line">
+                    {[
+                      ["The situation", example.situation],
+                      ["Our approach", example.approach],
+                      ["What success looks like", example.success],
+                    ].map(([label, text]) => (
+                      <div
+                        key={label}
+                        className="grid gap-1.5 border-b border-line py-5 sm:grid-cols-[11rem_1fr] sm:gap-8"
+                      >
+                        <dt className="font-display text-[0.9375rem] font-semibold text-navy-900">
+                          {label}
+                        </dt>
+                        <dd className="leading-relaxed text-charcoal">{text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="mt-6 text-[0.9375rem] text-ink-soft">
+                    <span className="font-display font-semibold text-navy-900">
+                      Services involved:
+                    </span>{" "}
+                    {example.services.join(" · ")}
+                  </p>
                 </div>
-              </GlassCard>
-            </Reveal>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <Reveal delay={0.1} className="mt-8">
-          <p className="text-center text-xs text-muted">
-            Sample placeholders. A filterable case-study library with verified
-            client names, metrics and testimonials follows once approved.
-          </p>
-        </Reveal>
-      </div>
-
-      <CtaBand title="Have a transformation in mind?" />
+      <CtaBand
+        title="Facing a similar challenge?"
+        body="Tell us about it. We will be clear about where we have direct experience and where we would be applying proven practice to something new."
+      />
     </>
-  );
-}
-
-function Block({ label, body }: { label: string; body: string }) {
-  return (
-    <div>
-      <dt className="text-xs font-semibold tracking-wide text-brand-500 uppercase dark:text-brand-300">
-        {label}
-      </dt>
-      <dd className="mt-1 leading-relaxed text-muted">{body}</dd>
-    </div>
   );
 }

@@ -1,0 +1,78 @@
+import { Button } from "@/components/ui/Button";
+import { ArrowLink } from "@/components/ui/ArrowLink";
+import { Photo } from "@/components/ui/Photo";
+import { heroFacts } from "@/lib/content";
+import { cn } from "@/lib/utils";
+
+const assurances = [
+  "One team from the first workshop to post-launch support",
+  "Scope, price and delivery dates agreed before we build",
+  "A senior consultant replies within two working days",
+];
+
+export function HomeHero() {
+  return (
+    <>
+      <section className="relative overflow-hidden bg-white">
+        <div className="container-site">
+          <div className="py-14 sm:py-20 lg:w-[56%] lg:py-24 lg:pr-12 xl:w-1/2 xl:py-28">
+            <p className="eyebrow">Technology consulting · Est. 2016</p>
+            <h1 className="t-display mt-6 max-w-[15ch]">
+              Strategy-led technology, built to perform.
+            </h1>
+            <p className="lede mt-6 max-w-[52ch]">
+              We help public and private sector organisations turn complex
+              business needs into working systems — CRMs, dashboards, commerce
+              platforms, custom applications and the integrations that connect
+              them.
+            </p>
+
+            <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+              <Button href="/contact" size="lg" arrow>
+                Book a discovery call
+              </Button>
+              <ArrowLink href="/services">Explore our services</ArrowLink>
+            </div>
+
+            <ul className="dash-list mt-10 space-y-2 text-[0.9875rem] text-ink-soft">
+              {assurances.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <Photo
+          name="hero"
+          eager
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[44%] xl:w-1/2"
+        />
+      </section>
+
+      <section aria-label="Company facts" className="border-y border-line-soft bg-paper">
+        <dl className="container-site grid grid-cols-2 lg:grid-cols-4">
+          {heroFacts.map((fact, i) => (
+            <div
+              key={fact.label}
+              className={cn(
+                "border-line py-6 lg:py-7",
+                // two columns on small screens, four in a row on large
+                i % 2 === 1 && "border-l pl-5 sm:pl-8",
+                i < 2 && "border-b lg:border-b-0",
+                i > 0 && "lg:border-l lg:pl-8",
+              )}
+            >
+              <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ink-soft">
+                {fact.label}
+              </dt>
+              <dd className="mt-1.5 font-display text-[1.0625rem] font-semibold text-navy-900">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </>
+  );
+}

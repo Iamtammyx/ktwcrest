@@ -3,9 +3,9 @@ import { cn } from "@/lib/utils";
 const GOLD = "#c8a45d";
 
 /**
- * KTW Crest mark: an ascending arrow/crest built from a central spine and two
- * wings, crowned by a gold diamond apex. The navy blades use `currentColor`
- * (navy on light, light on dark); the diamond stays heraldic gold.
+ * KTW Crest mark: an ascending crest built from a central spine and two wings,
+ * crowned by a gold diamond. The blades use `currentColor`, so the mark takes
+ * the colour of its context (navy on light, white on navy).
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -24,29 +24,29 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-/** Full lockup: mark + "KTW Crest." wordmark with a distinctive gold full stop. */
-export function Logo({ className }: { className?: string }) {
+/** Full lockup: mark + "KTW Crest." wordmark with the gold full stop. */
+export function Logo({
+  className,
+  tone = "navy",
+}: {
+  className?: string;
+  tone?: "navy" | "white";
+}) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2.5 text-[color:var(--fg)]",
+        "inline-flex items-center gap-2.5",
+        tone === "navy" ? "text-navy-900" : "text-white",
         className,
       )}
     >
-      <LogoMark className="h-10 sm:h-11" />
-      <span
-        className="inline-flex items-baseline text-[21px] font-semibold tracking-[-0.01em] sm:text-[23px]"
-        style={{ fontFamily: "var(--font-poppins), system-ui, sans-serif" }}
-      >
+      <LogoMark className="h-9" />
+      <span className="inline-flex items-baseline font-logo text-[21px] font-semibold tracking-[-0.01em]">
         KTW&nbsp;Crest
         <span
           aria-hidden
           className="ml-[0.07em] inline-block rounded-full"
-          style={{
-            width: "0.26em",
-            height: "0.26em",
-            background: GOLD,
-          }}
+          style={{ width: "0.26em", height: "0.26em", background: GOLD }}
         />
       </span>
     </span>

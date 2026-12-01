@@ -1,83 +1,79 @@
 # KTW Crest — Consulting Website
 
-A premium, minimalist marketing site for **KTW Crest** ("Strategy-led technology. Built to perform."), built with glassmorphism, light/dark theming, and an interactive WebGL background.
+Marketing site for **KTW Crest** ("Strategy-led technology. Built to perform."),
+a Johannesburg technology consultancy founded in 2016.
 
-Copy and structure are lifted from the original `reference/KTW Crest Home (standalone).html`; the light theme takes its bright-pastel visual cues from the KidsGPT screenshots.
+The 2026 redesign replaced the earlier glassmorphism / WebGL look with a
+restrained corporate design: warm-white and white grounds, deep navy for
+headings and selected sections, muted teal for interaction, a fine bronze
+accent, editorial typography and candid photography of real teams.
 
 ## Stack
 
-| Concern    | Choice                                          |
-| ---------- | ----------------------------------------------- |
-| Framework  | Next.js 16 (App Router) + React 19              |
-| Language   | TypeScript                                      |
-| Styling    | Tailwind CSS v4 (+ `clsx` / `tailwind-merge`)   |
-| Theming    | `next-themes` (class strategy, persisted)       |
-| Animation  | Framer Motion (scroll reveal + page transitions)|
-| 3D         | `@react-three/fiber` + `@react-three/drei` + `three` |
+| Concern   | Choice                                         |
+| --------- | ---------------------------------------------- |
+| Framework | Next.js 16 (App Router, Turbopack) + React 19  |
+| Language  | TypeScript                                     |
+| Styling   | Tailwind CSS v4 (+ `clsx` / `tailwind-merge`)  |
+| Fonts     | Manrope (headings), Source Sans 3 (body), Poppins 600 (logo wordmark only) via `next/font` |
+| Images    | Local JPEGs in `assets/photos`, served through `next/image` (AVIF/WebP, responsive sizes, blur placeholders) |
 
 ## Getting started
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build (typecheck + lint + static export)
+npm run build    # production build (type-check + static generation)
+npx eslint .     # lint
 ```
 
 ## Project structure
 
 ```
 app/
-  layout.tsx        Fonts, ThemeProvider, fixed 3D Scene, grain overlay, metadata
-  page.tsx          Section composition
-  globals.css       Tailwind v4 tokens, dark variant, theme-aware gradient mesh
+  layout.tsx        Fonts, metadata, organisation JSON-LD, header/footer, chat widget
+  globals.css       Design tokens (@theme), type scale, shared component classes
+  page.tsx          Home page composition
+  services/ work/ insights/ process/ careers/ faqs/ contact/ credits/
 components/
-  three/
-    Scene.tsx       Fixed WebGL canvas (mount-guarded, frameloop-managed)
-    DotField.tsx    Custom-shader particle sphere (mouse + scroll interactive)
-  ui/               GlassCard, Button, ThemeToggle, Reveal, Icon, Logo, SectionHeading
-  layout/           Navbar (sticky/blur, mobile menu), Footer
-  sections/         Hero, Services, Problems, Process, Expertise, Contact
+  layout/           SiteHeader (utility bar, primary nav, mobile menu), SiteFooter
+  home/             Home page sections (hero, service lines, challenges, approach, why us, industries)
+  contact/          ContactSection (shared by home and /contact) and ContactForm
+  ui/               Button, ArrowLink, PageHero, SectionIntro, Photo, CtaBand, Logo, ChatWidget
 lib/
-  content.ts        All site copy/data, typed
+  content.ts        All site copy and data, typed
+  photos.ts         Photo library: imports, alt text, crop focal points, credits
+  chatbot.ts        On-page FAQ assistant knowledge base and matcher
   utils.ts          cn() class merger
+assets/photos/      Optimised photography (see PHOTO_CREDITS.md)
 ```
 
-## Key implementation notes
+## Design system
 
-### 3D background (`components/three/`)
+- Colour tokens live in `app/globals.css` under `@theme` (`navy-*`, `teal-*`,
+  `charcoal`, `ink-soft`, `paper`, `line`, `bronze*`). Bronze is decorative;
+  use `bronze-700` when bronze must carry small text on a light ground.
+- Type scale classes: `.t-display` (home hero), `.t-page` (interior page
+  titles), `.t-section`, `.t-sub`, `.lede`, `.eyebrow`.
+- `.on-dark` adapts text, headings, eyebrows and focus rings for navy sections.
+- Corners are kept tight (3–6px); dividers and hairlines do the structural work
+  rather than cards and shadows.
 
-- A ~7,000-point sphere is displaced by layered trig "noise" entirely in a
-  **custom GLSL shader** (one draw call) for smooth 60fps motion.
-- It **rotates toward the cursor** (tracked on `window`, since the canvas is
-  `pointer-events:none`) and **drifts with scroll** for parallax.
-- Colors, opacity and blend mode **cross-fade between themes** — additive blue/
-  violet glow on the dark cosmic background, softer indigo/pink over the pastel
-  light mesh.
-- A dynamic in-shader point light shapes the cloud; `<ambientLight>` /
-  `<pointLight>` are also present for any lit geometry added later. A commented
-  slot in `Scene.tsx` shows where a client-supplied `.glb` (e.g. the robot hero
-  model) would load via `useGLTF`.
-- **Performance:** dpr is capped at 1.75; `frameloop` is `"always"` while
-  visible, `"never"` when the tab is hidden, and `"demand"` under
-  `prefers-reduced-motion` (renders a static frame, repainting only on theme
-  change).
+## Contact form — important
 
-### Theming
+There is **no server-side form endpoint**. `components/contact/ContactForm.tsx`
+validates the enquiry and then opens the visitor's own email app with a
+pre-addressed message to `info@ktwcrest.com` (a `mailto:` hand-off). Nothing
+is stored or transmitted by the website itself, and the page says so. The
+confirmation view offers copy, WhatsApp and phone fallbacks.
 
-`next-themes` toggles a `.dark` class on `<html>`. Tailwind v4 reads it via a
-`@custom-variant` in `globals.css`, and the page background is a theme-aware
-CSS `--mesh` gradient that transitions smoothly on toggle.
+To capture enquiries server-side, add a route handler (e.g.
+`app/api/enquiry/route.ts`) that sends mail through a transactional email
+provider, store its API key as a Vercel environment variable, and point the
+form's submit handler at it.
 
-### Glassmorphism
+## Photography
 
-`<GlassCard>` is the reusable frosted surface — translucent white + indigo
-shadow in light mode, translucent navy + blue glow in dark mode, with a
-top-edge sheen and optional `interactive` hover lift.
-
-## Notes
-
-- The contact form runs in **demo mode** (client-side validation only, no data
-  is transmitted). Wire the `onSubmit` in `components/sections/Contact.tsx` to a
-  secure server endpoint for production.
-- Product-screenshot frames are intentional placeholders — drop KTW Crest
-  exports in where marked.
+All photographs are from Unsplash under the Unsplash License. Credits are
+listed in `PHOTO_CREDITS.md`, rendered on `/credits` and linked from the
+footer. To change a crop, edit the `position` focal point in `lib/photos.ts`.

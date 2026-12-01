@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { Icon } from "@/components/ui/Icon";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { careers, services, site } from "@/lib/content";
+import { Photo } from "@/components/ui/Photo";
+import { careers, getService, serviceGroups, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Careers — KTW Crest",
@@ -14,142 +10,155 @@ export const metadata: Metadata = {
     "Build, grow and ship work that performs. Join a senior, multidisciplinary team turning complex business needs into working software.",
 };
 
+const applyHref = `mailto:${site.email}?subject=${encodeURIComponent("Careers at KTW Crest")}`;
+
 export default function CareersPage() {
   return (
     <>
-      <PageHeader
-        eyebrow={careers.hero.eyebrow}
-        title={
-          <>
-            Build. Grow.{" "}
-            <span className="text-gradient italic">Ship work that performs.</span>
-          </>
-        }
-        subtitle={careers.hero.body}
-      >
-        <Button
-          href={`mailto:${site.email}?subject=Careers at KTW Crest`}
-          size="lg"
-        >
-          Send your CV
-          <span className="transition-transform duration-300 group-hover:translate-x-0.5">
-            →
-          </span>
-        </Button>
-        <Button href="/contact" size="lg" variant="secondary">
-          Talk to us
-        </Button>
-      </PageHeader>
+      <section className="bg-white">
+        <div className="container-site grid gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">{careers.hero.eyebrow}</p>
+            <h1 className="t-page mt-5 max-w-[16ch]">{careers.hero.title}</h1>
+          </div>
+          <div className="lg:col-span-5 lg:self-end">
+            <p className="lede">{careers.hero.body}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button href={applyHref} size="lg" arrow>
+                Send your CV
+              </Button>
+              <a
+                href="#how-to-apply"
+                className="font-display text-[0.9375rem] font-semibold text-teal-700 underline-offset-4 hover:text-navy-900 hover:underline"
+              >
+                How to apply
+              </a>
+            </div>
+          </div>
+        </div>
+        <Photo
+          name="careers"
+          eager
+          sizes="100vw"
+          className="h-[17rem] sm:h-[26rem] lg:h-[34rem]"
+        />
+      </section>
 
-      {/* Stats */}
-      <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6">
-        <Reveal>
-          <GlassCard className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {careers.stats.map((s) => (
-              <div key={s.label} className="text-center sm:text-left">
-                <div className="font-display text-3xl font-semibold text-[color:var(--fg)] sm:text-4xl">
-                  {s.value}
-                </div>
-                <div className="mt-1 text-xs leading-snug text-muted">
-                  {s.label}
-                </div>
+      <section aria-labelledby="stages-heading" className="bg-white py-20 lg:py-28">
+        <div className="container-site">
+          <p className="eyebrow">Where you fit</p>
+          <h2 id="stages-heading" className="t-section mt-4 max-w-[22ch]">
+            Roles across every stage of a consulting career.
+          </h2>
+          <ol className="mt-12 grid border-t border-navy-900 md:grid-cols-3">
+            {careers.stages.map((stage, i) => (
+              <li
+                key={stage.title}
+                className="border-b border-line py-8 md:border-b-0 md:px-8 md:first:pl-0 md:last:pr-0 md:[&:not(:first-child)]:border-l"
+              >
+                <span className="font-display text-[0.8125rem] font-semibold tracking-[0.08em] text-teal-700">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="t-sub mt-3">{stage.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">{stage.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="values-heading"
+        className="border-t border-line bg-paper py-20 lg:py-28"
+      >
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <p className="eyebrow">How we work</p>
+            <h2 id="values-heading" className="t-section mt-4">
+              What working here is like.
+            </h2>
+          </div>
+          <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+            {careers.values.map((value) => (
+              <div key={value.title} className="border-t border-navy-900 pt-5">
+                <dt className="t-sub">{value.title}</dt>
+                <dd className="mt-2 leading-relaxed text-ink-soft">{value.body}</dd>
               </div>
             ))}
-          </GlassCard>
-        </Reveal>
-      </div>
-
-      {/* Where you can grow — disciplines as tracks */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
-        <SectionHeading
-          eyebrow="Whatever you want to do"
-          title="Nine service lines to grow across"
-          subtitle="Go deep in one craft, or broaden into the service line next door. We back both mastery and range."
-        />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={(i % 4) * 0.06}>
-              <GlassCard interactive className="h-full">
-                <div className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-500/15 to-brand-300/10 text-brand-500 ring-1 ring-white/40 dark:text-brand-300 dark:ring-white/10">
-                  <Icon name={s.icon} className="h-[22px] w-[22px]" />
-                </div>
-                <h3 className="mt-4 text-base font-semibold tracking-tight text-[color:var(--fg)]">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {s.summary}
-                </p>
-              </GlassCard>
-            </Reveal>
-          ))}
+          </dl>
         </div>
       </section>
 
-      {/* Wherever you are in your career */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
-        <SectionHeading
-          eyebrow="Wherever you are in your career"
-          title="Room to start, and room to lead"
-        />
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {careers.stages.map((stage, i) => (
-            <Reveal key={stage.title} delay={i * 0.08}>
-              <GlassCard interactive className="h-full">
-                <div className="font-display text-2xl font-semibold text-brand-500 dark:text-brand-300">
-                  0{i + 1}
-                </div>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight text-[color:var(--fg)]">
-                  {stage.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {stage.body}
-                </p>
-              </GlassCard>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Why KTW Crest — values */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
-        <SectionHeading
-          eyebrow="You belong here"
-          title="How we work with our team"
-          subtitle="The things that make KTW Crest a place senior practitioners choose to stay."
-        />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {careers.values.map((v, i) => (
-            <Reveal key={v.title} delay={(i % 3) * 0.06}>
-              <GlassCard interactive className="flex h-full gap-4">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500/15 to-brand-300/10 text-brand-500 ring-1 ring-white/40 dark:text-brand-300 dark:ring-white/10">
-                  <Icon name={v.icon} className="h-[22px] w-[22px]" />
-                </div>
-                <div>
-                  <h3 className="text-base font-semibold tracking-tight text-[color:var(--fg)]">
-                    {v.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                    {v.body}
-                  </p>
-                </div>
-              </GlassCard>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={0.1} className="mt-8">
-          <GlassCard className="text-center">
-            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-muted">
-              {careers.note}
+      <section aria-labelledby="disciplines-heading" className="bg-white py-20 lg:py-28">
+        <div className="container-site">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">Disciplines</p>
+              <h2 id="disciplines-heading" className="t-section mt-4 max-w-[20ch]">
+                Nine service lines to grow across.
+              </h2>
+            </div>
+            <p className="lede lg:col-span-5">
+              Most of our people go deep in one discipline and work alongside
+              the others every week.
             </p>
-          </GlassCard>
-        </Reveal>
+          </div>
+          <div className="mt-12 grid gap-10 border-t border-navy-900 pt-8 md:grid-cols-3 md:gap-8">
+            {serviceGroups.map((group) => (
+              <div key={group.id}>
+                <h3 className="text-[1.0625rem]">{group.title}</h3>
+                <ul className="dash-list mt-4 space-y-2.5 text-ink-soft">
+                  {group.slugs.map((slug) => (
+                    <li key={slug}>
+                      <Link
+                        href={`/services#${slug}`}
+                        className="underline-offset-4 hover:text-teal-700 hover:underline"
+                      >
+                        {getService(slug).title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <CtaBand
-        title="See yourself here?"
-        subtitle="Send your CV and a note on the work you want to do — a senior consultant reads every application."
-      />
+      <section
+        id="how-to-apply"
+        aria-labelledby="apply-heading"
+        className="on-dark bg-navy-900 py-20 lg:py-24"
+      >
+        <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">How to apply</p>
+            <h2 id="apply-heading" className="t-section mt-4 max-w-[22ch]">
+              Tell us about the work you want to do.
+            </h2>
+            <p className="lede mt-5 max-w-[58ch]">{careers.note}</p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="border-t border-white/20 pt-6">
+              <p className="text-[0.9375rem] text-white/72">
+                Email your CV and a short note to
+              </p>
+              <a
+                href={applyHref}
+                className="mt-1 inline-block font-display text-[1.375rem] font-semibold text-white underline decoration-white/30 underline-offset-[6px] hover:decoration-bronze-light"
+              >
+                {site.email}
+              </a>
+              <p className="mt-4 text-[0.9375rem] text-white/72">
+                Use the subject line “Careers at {site.name}”.
+              </p>
+              <Button href={applyHref} variant="light" size="lg" arrow className="mt-8">
+                Send your CV
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

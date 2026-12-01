@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { serviceDisciplines } from "@/lib/content";
+import Link from "next/link";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { PageHero } from "@/components/ui/PageHero";
+import { Photo } from "@/components/ui/Photo";
+import {
+  capabilities,
+  getService,
+  serviceGroups,
+  type ServiceDiscipline,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Services & Capabilities — KTW Crest",
@@ -15,107 +19,170 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Services & Capabilities"
-        title={
-          <>
-            Our 9 core{" "}
-            <span className="text-gradient italic">service lines</span>
-          </>
-        }
-        subtitle="Each engagement is scoped around the outcome you need — from executive strategy through hands-on delivery."
+      <PageHero
+        eyebrow="Services"
+        title="Services scoped around the outcome you need."
+        lede="Nine service lines, from executive strategy through hands-on delivery and day-to-day operational support. Engage us for one, or bring them together under a single accountable team."
+        aside={<ServiceIndex />}
       />
 
-      <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
-        <div className="flex flex-col gap-6">
-          {serviceDisciplines.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 2) * 0.05}>
-              <GlassCard interactive className="scroll-mt-24" id={s.slug}>
-                <div className="flex flex-col gap-6 lg:flex-row">
-                  {/* Left: identity + approach */}
-                  <div className="lg:w-[38%]">
-                    <div className="flex items-center gap-3">
-                      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500/15 to-brand-300/10 text-brand-500 ring-1 ring-white/40 dark:text-brand-300 dark:ring-white/10">
-                        <Icon name={s.icon} className="h-[22px] w-[22px]" />
-                      </div>
-                      <span className="text-[11px] font-semibold tracking-wide text-gold-500 uppercase dark:text-gold-400">
-                        {s.tag}
-                      </span>
-                    </div>
-                    <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[color:var(--fg)]">
-                      {s.title}
-                    </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      {s.summary}
-                    </p>
-                    <div className="mt-4 rounded-2xl border-l-2 border-brand-400 bg-white/40 px-4 py-3 text-sm text-muted dark:bg-white/[0.03]">
-                      <span className="font-semibold text-[color:var(--fg)]">
-                        Approach:{" "}
-                      </span>
-                      {s.approach}
-                    </div>
-                  </div>
-
-                  {/* Right: capabilities + deliverables + tech */}
-                  <div className="flex-1">
-                    <div className="grid gap-6 sm:grid-cols-2">
-                      <List title="Capabilities" items={s.capabilities} kind="bullet" />
-                      <List title="Deliverables" items={s.deliverables} kind="check" />
-                    </div>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {s.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="rounded-full border border-white/40 bg-white/40 px-3 py-1 text-xs text-muted dark:border-white/10 dark:bg-white/[0.04]"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </GlassCard>
-            </Reveal>
-          ))}
-        </div>
+      <div className="container-site pt-12 lg:pt-16">
+        <Photo
+          name="services"
+          sizes="(min-width: 1216px) 1152px, 100vw"
+          className="aspect-[16/10] rounded-[3px] sm:aspect-[21/9]"
+        />
       </div>
 
-      <CtaBand />
+      <section aria-labelledby="capabilities-heading" className="bg-white py-20 lg:py-24">
+        <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <p className="eyebrow">At a glance</p>
+            <h2 id="capabilities-heading" className="t-section mt-4">
+              What we cover
+            </h2>
+            <p className="mt-4 text-ink-soft">
+              Six capability areas sit behind the nine service lines.
+            </p>
+          </div>
+          <dl className="border-t border-navy-900 lg:col-span-8">
+            {capabilities.map((c) => (
+              <div
+                key={c.area}
+                className="grid gap-1 border-b border-line py-5 sm:grid-cols-[12rem_1fr] sm:gap-8"
+              >
+                <dt className="font-display text-[1.0625rem] font-semibold text-navy-900">
+                  {c.area}
+                </dt>
+                <dd className="text-ink-soft">{c.delivers}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {serviceGroups.map((group) => (
+        <section
+          key={group.id}
+          id={group.id}
+          aria-labelledby={`${group.id}-heading`}
+          className="border-t border-line bg-white py-20 lg:py-24 even:bg-paper"
+        >
+          <div className="container-site">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
+              <div className="lg:col-span-7">
+                <p className="font-display text-[0.8125rem] font-semibold tracking-[0.08em] text-teal-700">
+                  {group.number} / 03
+                </p>
+                <h2 id={`${group.id}-heading`} className="t-section mt-3">
+                  {group.title}
+                </h2>
+              </div>
+              <p className="lede lg:col-span-5">{group.body}</p>
+            </div>
+
+            <div className="mt-12 border-t border-navy-900">
+              {group.slugs.map((slug) => (
+                <ServiceDetail key={slug} service={getService(slug)} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <CtaBand
+        title="Not sure which service you need?"
+        body="Most engagements start with a conversation about the problem, not the service. Tell us what needs to work better and we will suggest where to begin."
+      />
     </>
   );
 }
 
-function List({
-  title,
-  items,
-  kind,
-}: {
-  title: string;
-  items: string[];
-  kind: "bullet" | "check";
-}) {
+function ServiceIndex() {
   return (
-    <div>
-      <h3 className="text-xs font-semibold tracking-wide text-brand-500 uppercase dark:text-brand-300">
-        {title}
-      </h3>
-      <ul className="mt-3 space-y-2">
-        {items.map((item) => (
-          <li key={item} className="flex items-start gap-2 text-sm text-muted">
-            <span
-              className={
-                kind === "check"
-                  ? "mt-0.5 text-brand-500 dark:text-brand-300"
-                  : "mt-0.5 text-gold-500 dark:text-gold-400"
-              }
-              aria-hidden
+    <nav aria-label="Service lines on this page" className="border-t border-navy-900 pt-5">
+      <p className="font-display text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-ink-soft">
+        On this page
+      </p>
+      <div className="mt-4 grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:gap-5">
+        {serviceGroups.map((group) => (
+          <div key={group.id}>
+            <Link
+              href={`#${group.id}`}
+              className="font-display text-[0.9375rem] font-semibold text-navy-900 hover:text-teal-700"
             >
-              {kind === "check" ? "✓" : "•"}
-            </span>
-            <span>{item}</span>
-          </li>
+              {group.title}
+            </Link>
+            <ul className="mt-1.5 space-y-1">
+              {group.slugs.map((slug) => (
+                <li key={slug}>
+                  <Link
+                    href={`#${slug}`}
+                    className="text-[0.9375rem] text-ink-soft underline-offset-4 hover:text-teal-700 hover:underline"
+                  >
+                    {getService(slug).title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
-    </div>
+      </div>
+    </nav>
+  );
+}
+
+function ServiceDetail({ service }: { service: ServiceDiscipline }) {
+  return (
+    <article
+      id={service.slug}
+      aria-labelledby={`${service.slug}-title`}
+      className="grid gap-8 border-b border-line py-12 lg:grid-cols-12 lg:gap-16"
+    >
+      <div className="lg:col-span-4">
+        <p className="font-display text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-teal-700">
+          {service.tag}
+        </p>
+        <h3
+          id={`${service.slug}-title`}
+          className="mt-3 text-[1.625rem] leading-tight tracking-[-0.02em]"
+        >
+          {service.title}
+        </h3>
+        <p className="mt-4 text-ink-soft">{service.summary}</p>
+      </div>
+
+      <div className="lg:col-span-8">
+        <p className="text-[1.125rem] leading-relaxed text-charcoal">
+          {service.approach}
+        </p>
+
+        <div className="mt-8 grid gap-8 sm:grid-cols-2 sm:gap-10">
+          <div>
+            <h4 className="text-[0.9375rem]">Capabilities</h4>
+            <ul className="dash-list mt-3 space-y-2 text-[0.9875rem] text-ink-soft">
+              {service.capabilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-[0.9375rem]">What you receive</h4>
+            <ul className="dash-list mt-3 space-y-2 text-[0.9875rem] text-ink-soft">
+              {service.deliverables.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p className="mt-8 border-t border-line-soft pt-5 text-[0.9375rem] text-ink-soft">
+          <span className="font-display font-semibold text-navy-900">
+            Typically involves:
+          </span>{" "}
+          {service.tech.join(" · ")}
+        </p>
+      </div>
+    </article>
   );
 }

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { Reveal } from "@/components/ui/Reveal";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { processSteps } from "@/lib/content";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { PageHero } from "@/components/ui/PageHero";
+import { Photo } from "@/components/ui/Photo";
+import { engagementModels, processSteps } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our 5-Step Consulting Process — KTW Crest",
@@ -14,43 +13,96 @@ export const metadata: Metadata = {
 export default function ProcessPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Delivery Governance"
-        title={
-          <>
-            Our 5-step{" "}
-            <span className="text-gradient italic">consulting process</span>
-          </>
+      <PageHero
+        tone="navy"
+        eyebrow="Our approach"
+        title="Five steps, with an output you approve at each one."
+        lede="Discover, Define, Design, Deliver, Improve. Each step ends with a named output you sign off before we move on — so momentum never comes at the cost of clarity."
+        aside={
+          <Photo
+            name="roadmap"
+            eager
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="aspect-[4/3] rounded-[3px]"
+          />
         }
-        subtitle="Each step has named outputs you approve before we move on — so momentum never comes at the cost of clarity."
       />
 
-      <div className="mx-auto max-w-3xl px-4 pb-8 sm:px-6">
-        <div className="relative">
-          {/* Vertical connector */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-2 bottom-2 left-7 w-px bg-gradient-to-b from-brand-400/60 via-brand-400/30 to-transparent sm:left-8"
-          />
-          <div className="flex flex-col gap-5">
-            {processSteps.map((step, i) => (
-              <Reveal key={step.number} delay={i * 0.05}>
-                <div className="relative flex items-start gap-5">
-                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 font-display text-lg font-semibold text-white shadow-lg shadow-brand-500/30 ring-4 ring-[var(--bg-base)] sm:h-16 sm:w-16">
-                    {step.number}
-                  </div>
-                  <GlassCard className="flex-1">
-                    <h2 className="font-display text-xl font-semibold tracking-tight text-[color:var(--fg)]">
-                      {step.name}
-                    </h2>
-                    <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
-                  </GlassCard>
+      <section aria-label="The five steps" className="bg-white py-20 lg:py-28">
+        <div className="container-site">
+          <ol className="border-t border-navy-900">
+            {processSteps.map((step) => (
+              <li
+                key={step.number}
+                className="grid gap-5 border-b border-line py-10 md:grid-cols-12 md:gap-8 lg:gap-12"
+              >
+                <span
+                  aria-hidden
+                  className="font-display text-[2.5rem] font-medium leading-none tracking-[-0.04em] text-teal-700 md:col-span-2 lg:text-[3rem]"
+                >
+                  {step.number}
+                </span>
+                <div className="md:col-span-6">
+                  <h2 className="text-[1.75rem] leading-tight tracking-[-0.02em]">
+                    <span className="sr-only">Step {Number(step.number)}: </span>
+                    {step.name}
+                  </h2>
+                  <p className="mt-3 max-w-[48ch] text-[1.125rem] leading-relaxed text-ink-soft">
+                    {step.body}
+                  </p>
                 </div>
-              </Reveal>
+                <div className="md:col-span-4 md:border-l md:border-line md:pl-8">
+                  <p className="font-display text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-bronze-700">
+                    You approve
+                  </p>
+                  <p className="mt-2 font-display text-[1.125rem] font-semibold leading-snug text-navy-900">
+                    {step.output}
+                  </p>
+                </div>
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="models-heading"
+        className="border-t border-line bg-paper py-20 lg:py-28"
+      >
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <Photo
+              name="workshop"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="aspect-[4/3] rounded-[3px] lg:sticky lg:top-28 lg:aspect-[4/5]"
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Working together</p>
+            <h2 id="models-heading" className="t-section mt-4 max-w-[20ch]">
+              Engagement models that fit the work.
+            </h2>
+            <p className="lede mt-5 max-w-[54ch]">
+              The five steps hold whatever the shape of the engagement. We
+              agree the model with you at the Define stage, based on the
+              certainty of the scope and the support you need afterwards.
+            </p>
+            <dl className="mt-10 border-t border-navy-900">
+              {engagementModels.map((model) => (
+                <div
+                  key={model.title}
+                  className="grid gap-1.5 border-b border-line py-6 sm:grid-cols-[13rem_1fr] sm:gap-8"
+                >
+                  <dt className="font-display text-[1.0625rem] font-semibold text-navy-900">
+                    {model.title}
+                  </dt>
+                  <dd className="text-ink-soft">{model.body}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
-      </div>
+      </section>
 
       <CtaBand title="Ready to begin at step one?" />
     </>
