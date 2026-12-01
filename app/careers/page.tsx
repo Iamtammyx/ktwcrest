@@ -4,18 +4,23 @@ import { Button } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import { careers, getService, serviceGroups, site } from "@/lib/content";
 import { RevealWords, vars } from "@/components/motion/RevealWords";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Careers — KTW Crest",
+export const metadata: Metadata = pageMetadata({
+  title: "Careers in Technology Consulting",
   description:
-    "Build, grow and ship work that performs. Join a senior, multidisciplinary team turning complex business needs into working software.",
-};
+    "Build, grow and ship work that performs. Join a senior, multidisciplinary team in Johannesburg turning complex business needs into working software.",
+  path: "/careers",
+  image: "careers",
+});
 
 const applyHref = `mailto:${site.email}?subject=${encodeURIComponent("Careers at KTW Crest")}`;
 
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Careers", "/careers")} />
       <section className="bg-white">
         <div className="container-site grid gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
           <div className="lg:col-span-7">

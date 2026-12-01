@@ -3,18 +3,23 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { PageHero } from "@/components/ui/PageHero";
 import { Photo } from "@/components/ui/Photo";
 import { insights, type Insight } from "@/lib/content";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Insights & Perspectives — KTW Crest",
+export const metadata: Metadata = pageMetadata({
+  title: "Technology Insights & Perspectives",
   description:
-    "Perspectives on CRM data quality, executive dashboards, and resilient API integration for enterprise workflows.",
-};
+    "Perspectives from KTW Crest on CRM data quality, executive dashboards and resilient API integration for enterprise workflows.",
+  path: "/insights",
+  image: "reading",
+});
 
 export default function InsightsPage() {
   const [featured, ...rest] = insights;
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Insights", "/insights")} />
       <PageHero
         tone="white"
         eyebrow="Insights"

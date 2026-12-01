@@ -9,16 +9,21 @@ import {
   serviceGroups,
   type ServiceDiscipline,
 } from "@/lib/content";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Services & Capabilities — KTW Crest",
+export const metadata: Metadata = pageMetadata({
+  title: "CRM, BI, eCommerce & Custom Software Services",
   description:
-    "Our nine core service lines: CRM, BI & dashboards, eCommerce, custom applications, integration & automation, digital strategy, product design, programme delivery, and general administration, ICT supply & facility support.",
-};
+    "Nine technology services from one accountable team: CRM, BI dashboards, eCommerce, custom apps, integration and automation, strategy, design and delivery.",
+  path: "/services",
+  image: "services",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Services", "/services")} />
       <PageHero
         eyebrow="Services"
         title="Services scoped around the outcome you need."

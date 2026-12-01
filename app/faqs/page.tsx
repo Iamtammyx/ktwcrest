@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { faqs, site } from "@/lib/content";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions — KTW Crest",
+export const metadata: Metadata = pageMetadata({
+  title: "Technology Consulting FAQs",
   description:
-    "General inquiries about KTW Crest: when we were established, where we are located, how we structure engagements, support, technologies, and how to get started.",
-};
+    "Answers to common questions about KTW Crest: when we were established, where we are based, how engagements work, support, technologies and getting started.",
+  path: "/faqs",
+  image: "team",
+});
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -22,10 +26,8 @@ const faqJsonLd = {
 export default function FaqsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={breadcrumbJsonLd("FAQs", "/faqs")} />
+      <JsonLd data={faqJsonLd} />
 
       <PageHero
         eyebrow="FAQs"

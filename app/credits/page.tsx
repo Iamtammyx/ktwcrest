@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/ui/PageHero";
 import { photos, type PhotoKey } from "@/lib/photos";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Image Credits — KTW Crest",
-  description: "Credits for the photography used on the KTW Crest website.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Image Credits",
+  description:
+    "Credits for the photography used on the KTW Crest website.",
+  path: "/credits",
+  image: "team",
+  noindex: true,
+});
 
 const usedOn: Record<PhotoKey, string> = {
   hero: "Home — introduction",

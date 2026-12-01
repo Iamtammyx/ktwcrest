@@ -3,16 +3,21 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { Photo } from "@/components/ui/Photo";
 import { engagementExamples } from "@/lib/content";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Our Work — How KTW Crest Engagements Unfold",
+export const metadata: Metadata = pageMetadata({
+  title: "How Our Engagements Unfold",
   description:
-    "Illustrative engagement scenarios across CRM modernisation, executive dashboards and secure self-service applications — how KTW Crest turns operational friction into dependable, working systems.",
-};
+    "Illustrative scenarios — CRM modernisation, executive dashboards and self-service applications — showing how KTW Crest turns friction into working systems.",
+  path: "/work",
+  image: "workflow",
+});
 
 export default function WorkPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Work", "/work")} />
       <PageHero
         eyebrow="Work"
         title="How our engagements typically unfold."

@@ -3,16 +3,21 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { Photo } from "@/components/ui/Photo";
 import { engagementModels, processSteps } from "@/lib/content";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Our 5-Step Consulting Process — KTW Crest",
+export const metadata: Metadata = pageMetadata({
+  title: "Our 5-Step Technology Consulting Process",
   description:
-    "Discover, Define, Design, Deliver, Improve — how KTW Crest runs engagements with consulting discipline and named outputs at every step.",
-};
+    "Discover, Define, Design, Deliver, Improve: how KTW Crest runs technology engagements, with a named output you approve at the end of every step.",
+  path: "/process",
+  image: "roadmap",
+});
 
 export default function ProcessPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Our approach", "/process")} />
       <PageHero
         tone="navy"
         eyebrow="Our approach"
