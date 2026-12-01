@@ -37,6 +37,86 @@
   --color-bronze-700: #8a6a3f; /* bronze for small text on light grounds (AA) */
 }
 
+/* `dark:` follows the site's own toggle (data-theme on <html>), not just the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/* Dark theme                                                         */
+/* The same design with its light tones inverted: surfaces turn to    */
+/* deep navy-charcoal, navy text turns warm white, teal lightens so   */
+/* links stay legible. Each token keeps its role, so components need  */
+/* no per-element dark styles. Navy anchor sections (.on-dark) keep   */
+/* the light-theme values and look identical in both themes.          */
+/* ------------------------------------------------------------------ */
+@layer base {
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-white: #131c23; /* page and card surface */
+    --color-paper: #0e161c; /* alternate section band */
+    --color-paper-deep: #1c2832;
+
+    --color-line: #34434e;
+    --color-line-soft: #24323c;
+
+    --color-charcoal: #dfe1dd; /* body text */
+    --color-ink-soft: #a9b3b9;
+
+    --color-navy-950: #ffffff;
+    --color-navy-900: #f5f4f0; /* headings, strong text, primary buttons */
+    --color-navy-800: #e9e8e3;
+    --color-navy-700: #d4d9d7;
+    --color-navy-600: #8f9fa9;
+
+    --color-teal-800: #b4d3db;
+    --color-teal-700: #8ebdc9; /* links, eyebrows, active states */
+    --color-teal-600: #79adba;
+    --color-teal-100: #25424c;
+    --color-teal-50: #1a2f37;
+
+    --color-bronze-700: #cdae84;
+    --color-red-700: #f29b9b;
+  }
+
+  /* Navy sections are already dark: restore the light-theme tokens inside them. */
+  [data-theme="dark"] .on-dark {
+    color-scheme: dark;
+
+    --color-white: #ffffff;
+    --color-paper: #f5f4f0;
+    --color-paper-deep: #ebe9e2;
+
+    --color-line: #d5d8d5;
+    --color-line-soft: #e6e8e5;
+
+    --color-charcoal: #292f33;
+    --color-ink-soft: #545c61;
+
+    --color-navy-950: #0f1e29;
+    --color-navy-900: #172b3a;
+    --color-navy-800: #203747;
+    --color-navy-700: #2b4456;
+    --color-navy-600: #3a5568;
+
+    --color-teal-800: #264852;
+    --color-teal-700: #315b68;
+    --color-teal-600: #3c6b79;
+    --color-teal-100: #dce6e8;
+    --color-teal-50: #eef3f4;
+
+    --color-bronze-700: #8a6a3f;
+    --color-red-700: #bf000f;
+  }
+
+  /* Switch themes in one step rather than letting transitions stagger. */
+  .theme-switching,
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+}
+
 @layer base {
   html {
     color-scheme: light;
@@ -46,7 +126,7 @@
   }
 
   body {
-    background: #ffffff;
+    background: var(--color-white);
     color: var(--color-charcoal);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
@@ -176,6 +256,14 @@
     width: 0.625rem;
     height: 1px;
     background: var(--color-bronze);
+  }
+
+  /* Chevron for native selects, in teal to match the current theme. */
+  .select-chevron {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23315b68' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  [data-theme="dark"] .select-chevron {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%238ebdc9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   /* Native FAQ disclosure: plus/minus marker drawn in CSS. */

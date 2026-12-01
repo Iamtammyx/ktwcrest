@@ -5,8 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { site } from "@/lib/content";
 import { cn } from "@/lib/utils";
+
+/** Header navigation: Home first, then the primary sections. */
+const headerNav = [{ label: "Home", href: "/" }, ...site.primaryNav];
 
 function useIsActive() {
   const pathname = usePathname();
@@ -18,7 +22,7 @@ function useIsActive() {
 export function UtilityBar() {
   const isActive = useIsActive();
   return (
-    <div className="hidden bg-navy-900 text-white/75 lg:block">
+    <div className="on-dark hidden bg-navy-900 text-white/75 lg:block">
       <div className="container-site flex h-9 items-center justify-between text-[0.8125rem]">
         <p>Technology consulting · {site.location}</p>
         <div className="flex items-center gap-6">
@@ -97,7 +101,7 @@ export function SiteHeader() {
           aria-label="Primary"
           className="hidden h-full items-stretch gap-8 lg:flex"
         >
-          {site.primaryNav.map((item) => (
+          {headerNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -121,6 +125,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <Button
             href="/contact"
             variant="secondary"
@@ -180,26 +185,22 @@ export function SiteHeader() {
           <div className="container-site flex flex-1 flex-col py-8">
             <nav aria-label="Primary">
               <ul className="divide-y divide-line-soft border-y border-line-soft">
-                {[{ label: "Home", href: "/" }, ...site.primaryNav].map(
-                  (item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        aria-current={
-                          pathname === item.href ? "page" : undefined
-                        }
-                        className={cn(
-                          "flex items-center justify-between py-4 font-display text-[1.375rem] font-semibold tracking-[-0.015em]",
-                          pathname === item.href
-                            ? "text-teal-700"
-                            : "text-navy-900",
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ),
-                )}
+                {headerNav.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      className={cn(
+                        "flex items-center justify-between py-4 font-display text-[1.375rem] font-semibold tracking-[-0.015em]",
+                        pathname === item.href
+                          ? "text-teal-700"
+                          : "text-navy-900",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
 

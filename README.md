@@ -56,6 +56,14 @@ assets/photos/      Optimised photography (see PHOTO_CREDITS.md)
 - Type scale classes: `.t-display` (home hero), `.t-page` (interior page
   titles), `.t-section`, `.t-sub`, `.lede`, `.eyebrow`.
 - `.on-dark` adapts text, headings, eyebrows and focus rings for navy sections.
+- **Dark mode.** The header toggle sets `data-theme` on `<html>` and saves the
+  choice in `localStorage` (`ktw-theme`); without a saved choice the site
+  follows the operating system. A script in `<head>` (`lib/theme.ts`) applies
+  it before first paint. The dark theme redefines the colour tokens in
+  `globals.css`: each token keeps its role (`white` is the surface, `navy-900`
+  is strong text), so components need no dark-specific classes. Navy sections
+  marked `.on-dark` restore the light values and look the same in both themes.
+  Use the `dark:` variant only for genuine exceptions.
 - Corners are kept tight (3–6px); dividers and hairlines do the structural work
   rather than cards and shadows.
 
