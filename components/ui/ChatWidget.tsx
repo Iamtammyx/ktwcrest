@@ -130,7 +130,7 @@ export function ChatWidget() {
           className="flex h-[32rem] max-h-[calc(100dvh-6.5rem)] w-[calc(100vw-2rem)] max-w-[23rem] animate-[chat-in_180ms_ease-out] flex-col overflow-hidden rounded-[6px] border border-line bg-white shadow-[0_24px_60px_-20px_rgba(15,30,41,0.4)]"
         >
           {/* Header */}
-          <div className="flex items-start gap-3 bg-navy-900 px-5 py-4">
+          <div className="on-dark flex items-start gap-3 bg-navy-900 px-5 py-4">
             <div className="min-w-0 flex-1">
               <p className="font-display text-[0.9375rem] font-semibold text-white">
                 Questions about {site.name}
@@ -265,7 +265,7 @@ export function ChatWidget() {
         onClick={() => (open ? close() : setOpen(true))}
         aria-label={open ? "Close questions panel" : "Ask a question"}
         aria-expanded={open}
-        className="inline-flex h-12 items-center gap-2.5 rounded-[4px] bg-navy-900 px-4 font-display text-[0.875rem] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(15,30,41,0.6)] ring-1 ring-white/25 transition-colors hover:bg-teal-700"
+        className="on-dark inline-flex h-12 items-center gap-2.5 rounded-[4px] bg-navy-900 px-4 font-display text-[0.875rem] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(15,30,41,0.6)] ring-1 ring-white/25 transition-colors hover:bg-teal-700"
       >
         {open ? <CloseGlyph /> : <ChatGlyph />}
         <span className="hidden sm:inline">{open ? "Close" : "Questions?"}</span>

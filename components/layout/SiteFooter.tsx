@@ -8,7 +8,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="on-dark bg-navy-950 text-[0.9375rem]">
+    <footer className="on-dark bg-navy-950 text-[0.9375rem] dark:border-t dark:border-white/10">
       <div className="container-site grid gap-12 py-16 md:grid-cols-12 md:gap-8 lg:py-20">
         <div className="md:col-span-4">
           <Link href="/" aria-label={`${site.name} — home`}>

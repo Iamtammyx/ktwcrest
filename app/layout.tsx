@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ChatWidget } from "@/components/ui/ChatWidget";
 import { site } from "@/lib/content";
 import { photos } from "@/lib/photos";
+import { themeInitScript } from "@/lib/theme";
 
 // Headings: Manrope — geometric-humanist, confident without being loud.
 const heading = Manrope({
@@ -97,8 +98,14 @@ export default function RootLayout({
   return (
     <html
       lang="en-ZA"
+      data-theme="light"
+      // The head script sets the visitor's theme before React hydrates.
+      suppressHydrationWarning
       className={`${heading.variable} ${body.variable} ${poppins.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <script
           type="application/ld+json"

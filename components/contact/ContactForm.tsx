@@ -236,11 +236,7 @@ export function ContactForm() {
           name="interest"
           value={fields.interest}
           onChange={(e) => update("interest", e.target.value)}
-          className={cn(inputClass(false), "appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10")}
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23315b68' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
-          }}
+          className={cn(inputClass(false), "select-chevron appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10")}
         >
           <option value="">{NOT_SURE}</option>
           {serviceDisciplines.map((s) => (
