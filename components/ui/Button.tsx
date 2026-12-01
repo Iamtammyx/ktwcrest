@@ -10,7 +10,7 @@ type Variant = "primary" | "secondary" | "light" | "outline-light";
 type Size = "md" | "lg";
 
 const base =
-  "group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] font-display font-semibold tracking-[-0.005em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] font-display font-semibold tracking-[-0.005em] transition-[color,background-color,border-color,translate] duration-300 ease-[var(--ease-out-quart)] active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary: "bg-navy-900 text-white hover:bg-teal-700",
@@ -56,7 +56,7 @@ export function Arrow({ className }: { className?: string }) {
       fill="none"
       aria-hidden
       className={cn(
-        "shrink-0 transition-transform duration-200 group-hover:translate-x-0.5",
+        "shrink-0 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1",
         className,
       )}
     >

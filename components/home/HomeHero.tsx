@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/Button";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Photo } from "@/components/ui/Photo";
+import { InteractiveTechnologyCanvas } from "@/components/motion/InteractiveTechnologyCanvas";
+import { RevealWords, vars } from "@/components/motion/RevealWords";
 import { heroFacts } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -10,48 +12,80 @@ const assurances = [
   "A senior consultant replies within two working days",
 ];
 
+/**
+ * Home hero. The photograph sits in a frame on the "stage", in front of an
+ * interactive blueprint of the systems KTW Crest builds (see
+ * InteractiveTechnologyCanvas). The text block is marked as a clear zone so
+ * the blueprint fades out behind it.
+ */
 export function HomeHero() {
   return (
     <>
-      <section className="relative overflow-hidden bg-white">
+      <section
+        data-tech-root
+        className="relative isolate overflow-hidden bg-white"
+      >
+        <InteractiveTechnologyCanvas className="absolute inset-0 -z-10" />
+
         <div className="container-site">
           <div className="py-14 sm:py-20 lg:w-[56%] lg:py-24 lg:pr-12 xl:w-1/2 xl:py-28">
-            <p className="eyebrow">Technology consulting · Est. 2016</p>
-            <h1 className="t-display mt-6 max-w-[15ch]">
-              Strategy-led technology, built to perform.
-            </h1>
-            <p className="lede mt-6 max-w-[52ch]">
-              We help public and private sector organisations turn complex
-              business needs into working systems — CRMs, dashboards, commerce
-              platforms, custom applications and the integrations that connect
-              them.
-            </p>
+            <div data-tech-clear>
+              <p className="eyebrow enter">Technology consulting · Est. 2016</p>
+              <h1 className="t-display mt-6 max-w-[15ch]">
+                <RevealWords text="Strategy-led technology, built to perform." />
+              </h1>
+              <p className="lede enter mt-6 max-w-[52ch]" style={vars({ "--enter": 3 })}>
+                We help public and private sector organisations turn complex
+                business needs into working systems — CRMs, dashboards,
+                commerce platforms, custom applications and the integrations
+                that connect them.
+              </p>
 
-            <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
-              <Button href="/contact" size="lg" arrow>
-                Book a discovery call
-              </Button>
-              <ArrowLink href="/services">Explore our services</ArrowLink>
+              <div
+                className="enter mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8"
+                style={vars({ "--enter": 4 })}
+              >
+                <Button href="/contact" size="lg" arrow>
+                  Book a discovery call
+                </Button>
+                <ArrowLink href="/services">Explore our services</ArrowLink>
+              </div>
+
+              <ul
+                className="dash-list enter mt-10 space-y-2 text-[0.9875rem] text-ink-soft"
+                style={vars({ "--enter": 5 })}
+              >
+                {assurances.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
-
-            <ul className="dash-list mt-10 space-y-2 text-[0.9875rem] text-ink-soft">
-              {assurances.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </div>
         </div>
 
-        <Photo
-          name="hero"
-          eager
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[44%] xl:w-1/2"
-        />
+        <div
+          data-tech-stage
+          className="hero-stage relative aspect-[5/4] sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[44%] xl:w-1/2"
+        >
+          <div
+            data-tech-card
+            className="hero-card absolute inset-x-5 top-[26%] bottom-0 sm:inset-x-8 lg:top-[25%] lg:right-[8%] lg:bottom-[10%] lg:left-[30%]"
+          >
+            <Photo
+              name="hero"
+              eager
+              sizes="(min-width: 1024px) 32vw, 100vw"
+              className="h-full w-full rounded-[3px]"
+            />
+          </div>
+        </div>
       </section>
 
       <section aria-label="Company facts" className="border-y border-line-soft bg-paper">
-        <dl className="container-site grid grid-cols-2 lg:grid-cols-4">
+        <dl
+          className="enter container-site grid grid-cols-2 lg:grid-cols-4"
+          style={vars({ "--enter": 6 })}
+        >
           {heroFacts.map((fact, i) => (
             <div
               key={fact.label}

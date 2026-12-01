@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { faqs, site } from "@/lib/content";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions — KTW Crest",
+export const metadata: Metadata = pageMetadata({
+  title: "Technology Consulting FAQs",
   description:
-    "General inquiries about KTW Crest: when we were established, where we are located, how we structure engagements, support, technologies, and how to get started.",
-};
+    "Answers to common questions about KTW Crest: when we were established, where we are based, how engagements work, support, technologies and getting started.",
+  path: "/faqs",
+  image: "team",
+});
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -22,10 +26,8 @@ const faqJsonLd = {
 export default function FaqsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={breadcrumbJsonLd("FAQs", "/faqs")} />
+      <JsonLd data={faqJsonLd} />
 
       <PageHero
         eyebrow="FAQs"
@@ -39,6 +41,7 @@ export default function FaqsPage() {
             {faqs.map((faq, i) => (
               <details
                 key={faq.q}
+                data-reveal
                 className="faq-item group border-b border-line"
                 open={i === 0}
               >
@@ -59,6 +62,7 @@ export default function FaqsPage() {
           </div>
 
           <aside
+            data-reveal
             aria-labelledby="faq-contact-heading"
             className="self-start bg-paper p-7 sm:p-8 lg:sticky lg:top-28 lg:col-span-4"
           >

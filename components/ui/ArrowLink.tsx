@@ -18,7 +18,7 @@ export function ArrowLink({
   className,
 }: ArrowLinkProps) {
   const classes = cn(
-    "group inline-flex items-center gap-2 whitespace-nowrap font-display text-[0.9375rem] font-semibold decoration-1 underline-offset-[0.3em] hover:underline",
+    "group inline-flex items-center gap-2 whitespace-nowrap font-display text-[0.9375rem] font-semibold decoration-1 underline-offset-[0.3em] transition-colors duration-300 hover:underline",
     tone === "teal"
       ? "text-teal-700 hover:text-navy-900"
       : "text-white hover:text-bronze-light",

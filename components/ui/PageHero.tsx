@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { RevealWords, vars } from "@/components/motion/RevealWords";
 import { cn } from "@/lib/utils";
 
 type PageHeroProps = {
@@ -40,12 +41,35 @@ export function PageHero({
         )}
       >
         <div className={cn(aside && "lg:col-span-7")}>
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="t-page mt-5 max-w-[20ch]">{title}</h1>
-          {lede && <p className="lede mt-6 max-w-[58ch]">{lede}</p>}
-          {children && <div className="mt-8">{children}</div>}
+          <p className="eyebrow enter">{eyebrow}</p>
+          <h1 className="t-page mt-5 max-w-[20ch]">
+            {typeof title === "string" ? (
+              <RevealWords text={title} />
+            ) : (
+              <span className="enter block" style={vars({ "--enter": 1 })}>
+                {title}
+              </span>
+            )}
+          </h1>
+          {lede && (
+            <p className="lede enter mt-6 max-w-[58ch]" style={vars({ "--enter": 3 })}>
+              {lede}
+            </p>
+          )}
+          {children && (
+            <div className="enter mt-8" style={vars({ "--enter": 4 })}>
+              {children}
+            </div>
+          )}
         </div>
-        {aside && <div className="lg:col-span-5 lg:self-end">{aside}</div>}
+        {aside && (
+          <div
+            className="enter lg:col-span-5 lg:self-end"
+            style={vars({ "--enter": 3 })}
+          >
+            {aside}
+          </div>
+        )}
       </div>
     </section>
   );

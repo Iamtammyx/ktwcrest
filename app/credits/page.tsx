@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/ui/PageHero";
 import { photos, type PhotoKey } from "@/lib/photos";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Image Credits — KTW Crest",
-  description: "Credits for the photography used on the KTW Crest website.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Image Credits",
+  description:
+    "Credits for the photography used on the KTW Crest website.",
+  path: "/credits",
+  image: "team",
+  noindex: true,
+});
 
 const usedOn: Record<PhotoKey, string> = {
   hero: "Home — introduction",
@@ -50,6 +55,7 @@ export default function CreditsPage() {
             {entries.map(([key, photo]) => (
               <li
                 key={key}
+                data-reveal
                 className="grid grid-cols-[5rem_1fr] items-center gap-5 border-b border-line py-5 sm:grid-cols-[7rem_1fr_auto] sm:gap-8"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-paper-deep">

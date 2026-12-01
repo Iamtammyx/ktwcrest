@@ -20,6 +20,7 @@ export function SectionIntro({
   if (layout === "split") {
     return (
       <div
+        data-reveal
         className={cn(
           "grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10",
           className,
@@ -37,7 +38,7 @@ export function SectionIntro({
   }
 
   return (
-    <div className={className}>
+    <div data-reveal className={className}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2 className="t-section mt-4 max-w-[22ch]">{title}</h2>
       {lede && <p className="lede mt-5 max-w-[60ch]">{lede}</p>}

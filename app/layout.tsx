@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Poppins, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { SiteHeader, UtilityBar } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ChatWidget } from "@/components/ui/ChatWidget";
+import { MotionObserver } from "@/components/motion/MotionObserver";
 import { site } from "@/lib/content";
 import { photos } from "@/lib/photos";
 import { themeInitScript } from "@/lib/theme";
+import { SITE_URL, isProductionSite, siteJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 // Headings: Manrope — geometric-humanist, confident without being loud.
 const heading = Manrope({
@@ -31,15 +34,24 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ktwcrest.com"),
-  title: `${site.name} — ${site.tagline}`,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `Technology Consulting in Johannesburg | ${site.name}`,
+    template: `%s | ${site.name}`,
+  },
   description: site.intro,
+  applicationName: site.name,
+  category: "technology",
+  // Preview deployments stay out of search results (see also app/robots.ts).
+  robots: isProductionSite
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
   openGraph: {
-    title: `${site.name} — ${site.tagline}`,
-    description: site.intro,
     type: "website",
     siteName: site.name,
     locale: "en_ZA",
+    title: `${site.name} — ${site.tagline}`,
+    description: site.intro,
     images: [
       {
         url: photos.team.src.src,
@@ -49,6 +61,7 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: { card: "summary_large_image" },
   icons: {
     // Theme-aware crest: navy mark on light tabs, light mark on dark tabs,
     // with favicon.ico as a universal fallback.
@@ -69,25 +82,11 @@ export const metadata: Metadata = {
   },
 };
 
-// Structured data built only from verified company details.
-const organisationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  url: "https://ktwcrest.com",
-  description: site.intro,
-  email: site.email,
-  telephone: site.phoneTel,
-  foundingDate: site.founded,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Sandridge",
-    addressLocality: "Midrand",
-    postalCode: "1682",
-    addressRegion: "Gauteng",
-    addressCountry: "ZA",
-  },
-  areaServed: ["Africa", "International"],
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#131c23" },
+  ],
 };
 
 export default function RootLayout({
@@ -107,10 +106,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-screen flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd) }}
-        />
+        <JsonLd data={siteJsonLd} />
         <a
           href="#main"
           className="sr-only z-[80] rounded-[3px] bg-navy-900 px-4 py-2 font-display text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -125,6 +121,8 @@ export default function RootLayout({
         <SiteFooter />
         {/* FAQ assistant with WhatsApp hand-off. */}
         <ChatWidget />
+        {/* Scroll reveals, parallax and scroll-drawn lines. */}
+        <MotionObserver />
       </body>
     </html>
   );

@@ -120,6 +120,7 @@
 @layer base {
   html {
     color-scheme: light;
+    interpolate-size: allow-keywords;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
@@ -288,6 +289,16 @@
   .faq-item .faq-marker::after {
     transform: translate(-50%, -50%) rotate(90deg);
   }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 0.45s var(--ease-out-quart),
+      content-visibility 0.45s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
   .faq-item[open] .faq-marker::after {
     transform: translate(-50%, -50%) rotate(0deg);
   }
@@ -304,6 +315,378 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Motion                                                             */
+/* Balanced and restrained: expo/quart easing, short delays, nothing  */
+/* that makes a visitor wait to read. Entrances are pure CSS and play */
+/* on first paint; scroll reveals and parallax are driven by          */
+/* components/motion/MotionObserver.tsx. All of it is switched off    */
+/* under prefers-reduced-motion (end of file).                        */
+/* ------------------------------------------------------------------ */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer components {
+  /* Page entrance — staggered with --enter (0, 1, 2 …). */
+  .enter {
+    animation: enter-rise 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(80ms + var(--enter, 0) * 90ms);
+  }
+  .eyebrow.enter::before {
+    transform-origin: left;
+    animation: rule-grow 1.1s var(--ease-out-expo) both;
+    animation-delay: calc(140ms + var(--enter, 0) * 90ms);
+  }
+
+  /* Headings that rise word by word (RevealWords). */
+  .word {
+    display: inline-block;
+    overflow: clip;
+    /* room for descenders inside the clip, without changing line height */
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .word-inner {
+    display: inline-block;
+    animation: word-rise 1s var(--ease-out-expo) both;
+    animation-delay: calc(90ms + var(--w, 0) * 55ms);
+  }
+
+  /* Home hero: framed photograph and the blueprint stage behind it. */
+  .hero-card {
+    animation: card-reveal 1.5s var(--ease-out-expo) 0.25s both;
+  }
+  .hero-card img {
+    animation: image-settle 2.2s var(--ease-out-expo) 0.25s both;
+  }
+  .hero-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -20;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--color-line) 0.9px, transparent 1.3px);
+    background-size: 22px 22px;
+    background-position: -11px -11px;
+    mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 70%, transparent);
+    animation: fade-in 1.6s ease 0.5s both;
+  }
+  @media (min-width: 1024px) {
+    .hero-stage::before {
+      mask-image: radial-gradient(120% 95% at 68% 45%, #000 45%, transparent 85%);
+    }
+  }
+  /* Above-the-fold photographs: fade in and settle. */
+  .photo-in {
+    animation: fade-in 1.2s ease 0.3s both;
+  }
+  .photo-in img {
+    animation: image-settle 2.2s var(--ease-out-expo) 0.3s both;
+  }
+  .tech-canvas {
+    animation: fade-in 1.2s ease 0.2s both;
+  }
+
+  /* Scroll reveals (state set by MotionObserver). */
+  [data-reveal-state] {
+    transition:
+      opacity 0.8s var(--ease-out-quart),
+      transform 1.1s var(--ease-out-expo),
+      clip-path 1.3s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  [data-reveal="fade"][data-reveal-state="pending"] {
+    transform: none;
+  }
+  [data-reveal="image"][data-reveal-state] {
+    clip-path: inset(0 0 0 0);
+  }
+  [data-reveal="image"][data-reveal-state="pending"] {
+    transform: none;
+    clip-path: inset(0 0 14% 0);
+  }
+  [data-reveal="image"]:not([data-parallax]) img {
+    transition: transform 1.8s var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+  [data-reveal="image"][data-reveal-state="pending"]:not([data-parallax]) img {
+    transform: scale(1.08);
+  }
+
+  /* Icons that stroke themselves in when their section reveals. */
+  .draw-icon :where(path, circle, rect, line) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.3s var(--ease-out-quart);
+    transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 280ms + 250ms);
+  }
+  [data-reveal-state="pending"] .draw-icon :where(path, circle, rect, line) {
+    stroke-dashoffset: 1;
+  }
+
+  /* Connected process flow (home Approach section). A vertical track on
+     small screens, horizontal across five columns on large ones. */
+  .flow-track {
+    position: absolute;
+    left: 5px;
+    top: 0.55rem;
+    bottom: 0;
+    width: 1px;
+    background: rgb(255 255 255 / 0.14);
+    overflow: hidden;
+  }
+  .flow-fill,
+  .flow-pulse {
+    position: absolute;
+    inset: 0;
+  }
+  .flow-fill {
+    background: var(--color-bronze-light);
+    transform-origin: top;
+    transition: transform 1.9s var(--ease-in-out) var(--reveal-delay, 0ms);
+  }
+  .flow-pulse {
+    background: linear-gradient(to bottom, transparent, #fff, transparent) no-repeat;
+    background-size: 100% 90px;
+    animation: flow-pulse-y 7s var(--ease-in-out) 2.6s infinite both;
+  }
+  .flow-node {
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 1px solid var(--color-bronze-light);
+    background: var(--color-bronze-light);
+    transition:
+      background-color 0.5s ease,
+      scale 0.5s var(--ease-out-expo),
+      box-shadow 0.5s ease;
+    transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 280ms + 120ms);
+  }
+  .flow-step-body {
+    transition:
+      opacity 0.8s var(--ease-out-quart),
+      transform 1s var(--ease-out-expo);
+    transition-delay: calc(var(--reveal-delay, 0ms) + var(--i, 0) * 280ms + 160ms);
+  }
+  .flow-number,
+  .flow-icon {
+    transition: color 0.4s ease;
+  }
+  @media (min-width: 1024px) {
+    .flow-track {
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+    .flow-fill {
+      transform-origin: left;
+    }
+    .flow-pulse {
+      background-image: linear-gradient(to right, transparent, #fff, transparent);
+      background-size: 120px 100%;
+      animation-name: flow-pulse-x;
+    }
+    .flow-node {
+      top: 0;
+      translate: -50% -50%;
+    }
+  }
+  /* Before the reveal: empty track, hollow stages, content lowered. */
+  [data-reveal="flow"][data-reveal-state] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal-state="pending"] .flow-fill {
+    transform: scaleY(0);
+  }
+  @media (min-width: 1024px) {
+    [data-reveal-state="pending"] .flow-fill {
+      transform: scaleX(0);
+    }
+  }
+  [data-reveal-state="pending"] .flow-pulse {
+    visibility: hidden;
+  }
+  [data-reveal-state="pending"] .flow-node {
+    background-color: var(--color-navy-900);
+    scale: 0.6;
+  }
+  [data-reveal-state="pending"] .flow-step-body {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+  }
+  /* The stage under the cursor takes the emphasis. */
+  .flow-step:hover .flow-node {
+    scale: 1.35;
+    box-shadow: 0 0 0 6px rgb(205 174 132 / 0.16);
+    transition-delay: 0ms;
+  }
+
+  /* Process page: a line drawn down the steps with scroll (--progress). */
+  .steps-track::before,
+  .steps-track::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+  }
+  .steps-track::before {
+    background: var(--color-line);
+  }
+  .steps-track::after {
+    background: var(--color-teal-700);
+    transform-origin: top;
+    transform: scaleY(var(--progress, 1));
+  }
+  .steps-node {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 3.35rem;
+    width: 11px;
+    height: 11px;
+    translate: -50% 0;
+    border-radius: 999px;
+    border: 1px solid var(--color-teal-700);
+    background: var(--color-white);
+    box-shadow: inset 0 0 0 6px
+      color-mix(in oklab, var(--color-teal-700) calc(min(1, var(--progress, 1) * 6) * 100%), var(--color-white));
+    scale: calc(0.75 + 0.25 * min(1, var(--progress, 1) * 6));
+  }
+  @media (min-width: 1024px) {
+    .steps-node {
+      top: 3.6rem;
+    }
+  }
+
+  /* Mobile menu: fades in with its links rising in sequence. */
+  .menu-panel {
+    animation: fade-in 0.3s var(--ease-out-quart) both;
+  }
+  .menu-panel[data-closing] {
+    animation: menu-out 0.2s ease-in both;
+  }
+  .menu-item {
+    animation: enter-rise 0.6s var(--ease-out-expo) both;
+    animation-delay: calc(60ms + var(--i, 0) * 45ms);
+  }
+
+  /* Photo bands that drift slower than the page (wide screens only). */
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    [data-parallax] img {
+      transform: translate3d(0, var(--parallax, 0px), 0) scale(1.13);
+    }
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.1rem, 0);
+  }
+}
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+}
+@keyframes flow-pulse-x {
+  0% {
+    background-position: -20% 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  55% {
+    background-position: 120% 0;
+    opacity: 0.55;
+  }
+  60%,
+  100% {
+    background-position: 120% 0;
+    opacity: 0;
+  }
+}
+@keyframes flow-pulse-y {
+  0% {
+    background-position: 0 -20%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  55% {
+    background-position: 0 120%;
+    opacity: 0.55;
+  }
+  60%,
+  100% {
+    background-position: 0 120%;
+    opacity: 0;
+  }
+}
+@keyframes rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -0.4rem, 0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(9% 0 0 0 round 3px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 3px);
+  }
+}
+@keyframes image-settle {
+  from {
+    transform: scale(1.09);
+  }
+}
+
+/* Theme switch: a soft cross-fade where View Transitions are supported. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out-quart);
+}
+
+@media print {
+  [data-reveal-state] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -312,6 +695,12 @@
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .flow-pulse {
+    display: none;
   }
 }
